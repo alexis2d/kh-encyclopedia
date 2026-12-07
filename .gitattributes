@@ -1,0 +1,4 @@
+# Fins de ligne LF partout : les sources sont montées dans des conteneurs Linux.
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf

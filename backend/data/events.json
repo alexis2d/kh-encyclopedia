@@ -1,0 +1,213 @@
+{
+  "eras": [
+    { "id": "contes", "name": "L'Âge des contes", "summary": "Des centaines d'années avant la série principale. Les Foretellers dirigent les Unions à Daybreak Town." },
+    { "id": "guerre", "name": "La Guerre des Keyblades", "summary": "Le conflit annoncé par le Livre des Prophéties éclate." },
+    { "id": "donnees", "name": "Le Daybreak Town numérique", "summary": "Après la guerre, les Dandelions vivent dans une copie de données de la ville." },
+    { "id": "chute", "name": "La chute de Daybreak Town", "summary": "Le monde de données s'effondre et les chefs d'Union s'échappent vers d'autres époques." },
+    { "id": "xehanort", "name": "La jeunesse de Xehanort", "summary": "Des siècles plus tard, à Scala ad Caelum, la ville bâtie sur les ruines de Daybreak Town." }
+  ],
+  "events": [
+    {
+      "id": "livre-des-prophesties", "order": 10, "era": "contes",
+      "title": "Le Maître des Maîtres confie le Livre des Prophéties",
+      "summary": "Le Maître des Maîtres, capable de voir l'avenir, remet un Livre des Prophéties à cinq de ses six apprentis, les Foretellers, puis disparaît. Le livre annonce une destruction à venir.",
+      "games": ["x", "uc"], "characters": ["Maître des Maîtres", "Ira", "Invi", "Aced", "Ava", "Gula"], "sources": ["wp-x"]
+    },
+    {
+      "id": "cinq-unions", "order": 20, "era": "contes",
+      "title": "Les cinq Unions se disputent la Lux",
+      "summary": "Chaque Foreteller dirige une Union liée à un animal : Unicornis (Ira), Anguis (Invi), Leopardus (Gula), Vulpes (Ava) et Ursus (Aced). Leurs porteurs de Keyblade combattent les Sans-cœur dans des mondes futurs pour récolter la Lux et préserver la lumière.",
+      "games": ["x", "uc"], "characters": ["Ira", "Invi", "Gula", "Ava", "Aced"], "sources": ["wp-x"]
+    },
+    {
+      "id": "luxu-boite-noire", "order": 30, "era": "contes",
+      "title": "Luxu reçoit la Keyblade du Maître et la boîte noire",
+      "summary": "Le Maître des Maîtres confie à son sixième apprenti, Luxu, sa propre Keyblade et une mystérieuse boîte noire, et prévoit de s'échapper vers le futur.",
+      "games": ["x", "uc"], "characters": ["Maître des Maîtres", "Luxu"], "sources": ["wp-x"],
+      "note": "Ces scènes sont surtout développées dans le film Kingdom Hearts χ Back Cover (2017)."
+    },
+    {
+      "id": "eveil-joueur", "order": 40, "era": "contes",
+      "title": "Le joueur s'éveille et rencontre Chirithy",
+      "summary": "Le personnage du joueur, nouveau porteur de Keyblade, rejoint l'une des cinq Unions. Son compagnon Chirithy le guide.",
+      "games": ["x", "uc"], "characters": ["Joueur", "Chirithy"], "sources": ["wp-x"]
+    },
+    {
+      "id": "disparition-ephemer", "order": 50, "era": "contes",
+      "title": "Ephemer explore la tour et disparaît",
+      "summary": "Le joueur se lie d'amitié avec Ephemer, porteur d'une Union rivale. Après l'avoir aidé à explorer la tour des Foretellers, Ephemer disparaît.",
+      "games": ["x", "uc"], "characters": ["Joueur", "Ephemer"], "sources": ["wp-x"]
+    },
+    {
+      "id": "dandelions", "order": 60, "era": "contes",
+      "title": "Ava révèle l'existence des Dandelions",
+      "summary": "Skuld, coéquipière d'Ephemer, enquête sur sa disparition avec le joueur. Ava les surprend, les bat en duel et leur révèle les Dandelions, un groupe destiné à rester en dehors de la guerre à venir. Skuld accepte de les rejoindre ; le joueur hésite.",
+      "games": ["x", "uc"], "characters": ["Joueur", "Skuld", "Ava"], "sources": ["wp-x"]
+    },
+    {
+      "id": "mort-strelitzia", "order": 70, "era": "contes",
+      "title": "Strelitzia est assassinée",
+      "summary": "Ava reçoit du Maître une liste de cinq futurs chefs d'Union. Strelitzia, l'une d'eux, tente de recruter le joueur, puis est tuée par un inconnu qui prend sa place et son règlement.",
+      "games": ["x", "uc", "ux"], "characters": ["Strelitzia", "Ava", "Joueur"], "sources": ["wp-x", "khw-ux"],
+      "note": "Union χ revient sur cette scène et révèle plus tard l'identité du meurtrier."
+    },
+    {
+      "id": "vol-de-lux", "order": 80, "era": "contes",
+      "title": "Les accusations de vol de Lux montent",
+      "summary": "Les porteurs s'accusent mutuellement de voler la Lux. Les Foretellers rassemblent davantage de combattants en vue de la guerre. Gula pense que seul le Maître disparu pourrait l'empêcher.",
+      "games": ["x", "uc"], "characters": ["Gula"], "sources": ["wp-x"]
+    },
+    {
+      "id": "guerre-eclate", "order": 90, "era": "guerre",
+      "title": "La Guerre des Keyblades éclate",
+      "summary": "Ava retrouve Luxu, qui lui révèle l'identité du traître annoncé par le Livre. Ava l'attaque, et la guerre commence entre les Unions.",
+      "games": ["x", "uc"], "characters": ["Ava", "Luxu"], "sources": ["wp-x"]
+    },
+    {
+      "id": "seul-survivant", "order": 100, "era": "guerre",
+      "title": "Le joueur, seul survivant",
+      "summary": "Le joueur combat seul jusqu'à s'effondrer. Seul survivant du champ de bataille, il retrouve Chirithy, puis Skuld et Ephemer qui viennent le secourir.",
+      "games": ["x", "uc", "ux"], "characters": ["Joueur", "Chirithy", "Skuld", "Ephemer"], "sources": ["wp-x", "khw-ux"]
+    },
+    {
+      "id": "monde-de-donnees", "order": 110, "era": "donnees",
+      "title": "Les Dandelions dans un nouveau Daybreak Town",
+      "summary": "Sur les instructions d'Ava, les Dandelions se retrouvent dans un nouveau royaume, une copie de données de Daybreak Town. Tous perdent la mémoire sauf les cinq chefs choisis : Ephemer, Skuld, Ventus, Brain et Lauriam.",
+      "games": ["ux"], "characters": ["Ephemer", "Skuld", "Ventus", "Brain", "Lauriam"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "union-x", "order": 120, "era": "donnees",
+      "title": "Naissance de l'Union χ",
+      "summary": "Les cinq chefs se réunissent au Cimetière des Keyblades puis dans la Chambre des Foretellers. Brain lit le Livre des Prophéties et ils décident de réunir toutes les Unions en une seule : l'Union χ. Leur première tâche est de créer de nouveaux Esprits (Dream Eaters).",
+      "games": ["ux"], "characters": ["Ephemer", "Skuld", "Ventus", "Brain", "Lauriam"], "sources": ["khw-ux"]
+    },
+    {
+      "id": "cauchemars", "order": 130, "era": "donnees",
+      "title": "Les cauchemars du joueur",
+      "summary": "Le joueur revit les événements d'avant-guerre puis voyage dans de nouveaux mondes avec d'autres Dandelions. Il commence à rêver de la guerre. Prévenus par Chirithy, Ephemer et Skuld décident de lui cacher la vérité.",
+      "games": ["ux"], "characters": ["Joueur", "Chirithy", "Ephemer", "Skuld"], "sources": ["khw-ux"]
+    },
+    {
+      "id": "malefique-passe", "order": 140, "era": "donnees",
+      "title": "Maléfique arrive du futur",
+      "summary": "Après sa défaite face à Sora, Maléfique voyage dans le passé mais ne parvient pas à conquérir son monde. Une Ténèbre déguisée lui révèle que ce monde est une simulation de données et l'envoie vers les capsules de sauvetage de la tour.",
+      "games": ["ux"], "characters": ["Maléfique", "Ténèbres"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "malefique-fuite", "order": 150, "era": "donnees",
+      "title": "Lauriam et Elrena affrontent Maléfique",
+      "summary": "Lauriam, accompagné d'Elrena, confronte Maléfique dans la tour. Elle le bat et s'enfuit vers le monde réel dans une capsule, endommageant le système des capsules au passage.",
+      "games": ["ux"], "characters": ["Lauriam", "Elrena", "Maléfique"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "glitches", "order": 160, "era": "donnees",
+      "title": "Des bugs apparaissent dans Daybreak Town",
+      "summary": "Des glitches et des images rémanentes d'avant-guerre apparaissent. Brain découvre que le monde de données a été relié de force à Game Central Station, un monde de données (Les Mondes de Ralph) jamais connecté à la ville d'origine.",
+      "games": ["ux"], "characters": ["Brain"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "secret-ventus", "order": 170, "era": "donnees",
+      "title": "Le secret de Ventus",
+      "summary": "Brain trouve la liste du Maître : Ventus ne faisait pas partie des chefs prévus. Possédé par une Ténèbre, c'est lui qui a tué Strelitzia. Lauriam, frère de Strelitzia, attaque la tour ; Ventus avoue, et la Ténèbre sort de lui.",
+      "games": ["ux"], "characters": ["Brain", "Ventus", "Lauriam", "Strelitzia"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "combat-tenebre", "order": 180, "era": "donnees",
+      "title": "Combat contre la Ténèbre",
+      "summary": "La Ténèbre bat Brain puis Skuld. Lauriam comprend que c'est elle, et non Ventus, qui a tué Strelitzia. Le joueur surgit d'un portail. Ventus utilise sa lumière pour donner à la Ténèbre une forme qui peut être vaincue, puis absorbe les ténèbres pour les contenir.",
+      "games": ["ux"], "characters": ["Ventus", "Lauriam", "Brain", "Skuld", "Joueur"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "vrai-dandelion", "order": 190, "era": "donnees",
+      "title": "Luxu envoie « le vrai Dandelion »",
+      "summary": "Dans le vrai Daybreak Town, Luxu place une silhouette enveloppée de blanc dans une capsule en l'appelant « le vrai Dandelion ». La capsule disparaît vers le futur.",
+      "games": ["ux"], "characters": ["Luxu"], "sources": ["khw-ux", "wp-x"]
+    },
+    {
+      "id": "plan-du-maitre", "order": 200, "era": "donnees",
+      "title": "Le plan du Maître des Maîtres est révélé",
+      "summary": "Le Maître explique avoir voyagé vers le futur grâce à l'Œil observateur et aux souvenirs de Luxu. Les Ténèbres étaient 13 ; les sept plus fortes devaient prendre des réceptacles. Luxu est le « traître » du Livre, et une Ténèbre devait rester scellée dans le monde de données.",
+      "games": ["ux"], "characters": ["Maître des Maîtres", "Luxu"], "sources": ["khw-ux"]
+    },
+    {
+      "id": "evacuation", "order": 210, "era": "chute",
+      "title": "L'évacuation des chefs d'Union",
+      "summary": "Ephemer envoie Lauriam, Ventus, Elrena et Brain dans les capsules. Brain lui confie sa Keyblade et le Livre des Prophéties. Luxu explique à Brain que le monde de données est une cage : ceux qui y restent seront perdus.",
+      "games": ["ux"], "characters": ["Ephemer", "Brain", "Lauriam", "Ventus", "Elrena", "Luxu"], "sources": ["khw-ux", "gr-ux-end"]
+    },
+    {
+      "id": "sacrifice-joueur", "order": 220, "era": "chute",
+      "title": "Le sacrifice du joueur",
+      "summary": "Quatre Ténèbres exigent qu'on leur ouvre un passage vers d'autres mondes. Le joueur feint d'être possédé et attaque Ephemer et Skuld. Ephemer le transperce d'un portail qui l'aspire avec les quatre Ténèbres. Le joueur, jamais possédé, scelle la sortie et les piège.",
+      "games": ["ux"], "characters": ["Joueur", "Ephemer", "Skuld"], "sources": ["khw-ux", "gr-ux-end"]
+    },
+    {
+      "id": "fuite-ephemer-skuld", "order": 230, "era": "chute",
+      "title": "Ephemer et Skuld s'échappent",
+      "summary": "Ephemer, en larmes, place Skuld dans l'une des deux dernières capsules, regarde celle restée vide du joueur, puis s'échappe à son tour alors que Daybreak Town s'effondre.",
+      "games": ["ux"], "characters": ["Ephemer", "Skuld"], "sources": ["gr-ux-end", "khw-ux"]
+    },
+    {
+      "id": "destin-joueur", "order": 240, "era": "chute",
+      "title": "Le joueur refuse de dormir",
+      "summary": "Le joueur et Chirithy arrivent dans un espace blanc où les cœurs des porteurs deviennent des Dream Eaters. Le joueur choisit de ne pas dormir et, avec Chirithy, devient un cœur qui s'envole. Une vision montre Xehanort enfant aux Îles du Destin.",
+      "games": ["ux"], "characters": ["Joueur", "Chirithy", "Xehanort"], "sources": ["khw-ux"]
+    },
+    {
+      "id": "epilogues", "order": 250, "era": "chute",
+      "title": "Les survivants dispersés dans le temps",
+      "summary": "Ephemer sort d'une capsule dans les ruines inondées de Daybreak Town. Maléfique achève son voyage à la Tour Mystérieuse. Lauriam se réveille dans un champ de fleurs, Elrena dans une région montagneuse sombre, Ventus au Cimetière des Keyblades. Brain est accueilli par Sigurd dans une ville où se dresse la statue du Maître Ephemer : Scala ad Caelum.",
+      "games": ["ux"], "characters": ["Ephemer", "Maléfique", "Lauriam", "Elrena", "Ventus", "Brain", "Sigurd"], "sources": ["khw-ux", "wp-x"],
+      "note": "Skuld n'apparaît pas dans ces épilogues : son sort reste inconnu."
+    },
+    {
+      "id": "mentor-iles", "order": 260, "era": "xehanort",
+      "title": "Le mentor de Xehanort aux Îles du Destin",
+      "summary": "Xehanort grandit aux Îles du Destin auprès d'un vieux mentor, ancien porteur de Keyblade réincarné. Il le croit le sauveur annoncé et le cache aux treize incarnations des Ténèbres. Après sa mort, Ansem, le Sans-cœur de Xehanort venu du futur, emmène l'enfant à Scala ad Caelum.",
+      "games": ["dr", "ux"], "characters": ["Xehanort", "Ansem"], "sources": ["wp-dr", "wp-x"],
+      "note": "Wikipedia présente ce mentor comme le joueur de χ réincarné. Le jeu le suggère sans le nommer."
+    },
+    {
+      "id": "aines-disparus", "order": 270, "era": "xehanort",
+      "title": "La disparition des sept aînés",
+      "summary": "Deux ans plus tard, Xehanort et ses camarades (Eraqus, Hermod, Bragi, Urd et Vor) apprennent par leur maître Odin que sept élèves aînés ont disparu. Baldr cherche sa sœur Hoder, l'une des disparues.",
+      "games": ["dr"], "characters": ["Xehanort", "Eraqus", "Hermod", "Bragi", "Urd", "Vor", "Odin", "Baldr", "Hoder"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "plan-vidar", "order": 280, "era": "xehanort",
+      "title": "Le plan de Vidar",
+      "summary": "Les élèves surprennent Vidar, Vala et Vali en train de voler des objets essentiels à l'équilibre des mondes. Vidar veut réunir sept lumières pures pour invoquer Kingdom Hearts et purger les Ténèbres. Vor se range de leur côté.",
+      "games": ["dr"], "characters": ["Vidar", "Vala", "Vali", "Vor", "Xehanort"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "enfers", "order": 290, "era": "xehanort",
+      "title": "Le piège d'Hadès",
+      "summary": "Aux Enfers, le groupe apprend que Vidar cherche à venger la mort des aînés. Hadès les piège ; seuls Xehanort et Eraqus sont sauvés par Odin.",
+      "games": ["dr"], "characters": ["Hadès", "Vidar", "Xehanort", "Eraqus", "Odin"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "trahison-baldr", "order": 300, "era": "xehanort",
+      "title": "La trahison de Baldr",
+      "summary": "Possédé par une Ténèbre, Baldr attaque Scala ad Caelum. Il avoue avoir tué les aînés, ainsi qu'Urd, Bragi et Hermod, pour forcer les survivants à invoquer Kingdom Hearts. Il tue Vidar, Vala, Vali et Vor avant que Xehanort ne le tue avec l'aide d'Odin et d'Hoder.",
+      "games": ["dr"], "characters": ["Baldr", "Xehanort", "Odin", "Hoder"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "successeurs-odin", "order": 310, "era": "xehanort",
+      "title": "Xehanort et Eraqus, successeurs d'Odin",
+      "summary": "Odin se retire et nomme Xehanort et Eraqus ses successeurs. À leur insu, Bragi a survécu, possédé par Luxu, et observe Xehanort.",
+      "games": ["dr"], "characters": ["Odin", "Xehanort", "Eraqus", "Bragi", "Luxu"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "rupture-eraqus", "order": 320, "era": "xehanort",
+      "title": "La rupture entre Xehanort et Eraqus",
+      "summary": "Un an plus tard, Xehanort rencontre le Maître des Maîtres et conclut que les ténèbres existent dans chaque cœur et doivent être équilibrées par la lumière. Eraqus rejette cette idée et les deux amis se séparent.",
+      "games": ["dr"], "characters": ["Xehanort", "Eraqus", "Maître des Maîtres"], "sources": ["wp-dr"]
+    },
+    {
+      "id": "vers-bbs", "order": 330, "era": "xehanort",
+      "title": "Vers Birth by Sleep",
+      "summary": "Pendant six décennies, Xehanort étudie les ténèbres. Il renoue avec Eraqus après avoir extrait les ténèbres du cœur de Ventus, qui deviennent Vanitas. L'histoire rejoint alors la saga principale.",
+      "games": ["dr"], "characters": ["Xehanort", "Eraqus", "Ventus", "Vanitas"], "sources": ["wp-dr"]
+    }
+  ]
+}

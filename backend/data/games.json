@@ -1,0 +1,45 @@
+[
+  {
+    "id": "x",
+    "name": "Kingdom Hearts χ",
+    "short": "χ",
+    "platform": "Navigateur (Japon)",
+    "years": "2013 – 2016",
+    "color": "#c98a00",
+    "summary": "Jeu navigateur japonais. Raconte l'Âge des contes jusqu'à la Guerre des Keyblades.",
+    "sources": [{ "label": "Wikipedia, Kingdom Hearts χ", "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_X" }]
+  },
+  {
+    "id": "uc",
+    "name": "Kingdom Hearts Unchained χ",
+    "short": "Unchained χ",
+    "platform": "Mobile",
+    "years": "2015 – 2017",
+    "color": "#1f6fd1",
+    "summary": "Adaptation mobile de χ (Japon 2015, Amérique du Nord et Europe 2016). Reprend la même histoire.",
+    "sources": [{ "label": "Wikipedia, Kingdom Hearts χ", "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_X" }]
+  },
+  {
+    "id": "ux",
+    "name": "Kingdom Hearts Union χ[Cross]",
+    "short": "Union χ",
+    "platform": "Mobile",
+    "years": "2017 – 2021",
+    "color": "#0e9a7a",
+    "summary": "Suite d'Unchained χ dans la même application (renommée en avril 2017). Se déroule dans un Daybreak Town numérique après la guerre. Fin du service en ligne le 17 juin 2021.",
+    "sources": [
+      { "label": "Wikipedia, Kingdom Hearts χ", "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_X" },
+      { "label": "KHWiki, Union χ", "url": "https://www.khwiki.com/Kingdom_Hearts_Union_χ" }
+    ]
+  },
+  {
+    "id": "dr",
+    "name": "Kingdom Hearts Dark Road",
+    "short": "Dark Road",
+    "platform": "Mobile (dans l'app Union χ)",
+    "years": "2020 – 2022",
+    "color": "#c0213f",
+    "summary": "Jeu autonome dans l'app Union χ, sorti le 22 juin 2020. Raconte la jeunesse de Xehanort. Histoire conclue par une mise à jour hors ligne le 26 août 2022. Retiré des boutiques en août 2024.",
+    "sources": [{ "label": "Wikipedia, Kingdom Hearts Dark Road", "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_Dark_Road" }]
+  }
+]
