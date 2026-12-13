@@ -17,18 +17,26 @@ class Era
     #[ORM\Column]
     private int $position = 0;
 
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private Chronicle $chronicle;
+
     #[ORM\Column(length: 255)]
     private string $name = '';
 
     #[ORM\Column(type: Types::TEXT)]
     private string $summary = '';
 
-    public function __construct(string $id)
+    public function __construct(string $id, Chronicle $chronicle)
     {
         $this->id = $id;
+        $this->chronicle = $chronicle;
     }
 
     public function getId(): string { return $this->id; }
+
+    public function getChronicle(): Chronicle { return $this->chronicle; }
+    public function setChronicle(Chronicle $chronicle): static { $this->chronicle = $chronicle; return $this; }
 
     public function getPosition(): int { return $this->position; }
     public function setPosition(int $position): static { $this->position = $position; return $this; }

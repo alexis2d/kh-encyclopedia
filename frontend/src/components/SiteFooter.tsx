@@ -1,30 +1,34 @@
 import type { Game, Source } from '../types'
 
 interface Props {
-  games: Game[]
-  sources: Source[]
+  games?: Game[]
+  sources?: Source[]
 }
 
 export default function SiteFooter({ games, sources }: Props) {
   return (
     <footer className="band">
       <div className="wrap">
-        <div>
-          <h3>Les jeux</h3>
-          {games.map((g) => (
-            <p key={g.id} className="game-line">
-              <b>{g.name}</b> ({g.platform}, {g.years}). {g.summary}
-            </p>
-          ))}
-        </div>
-        <div>
-          <h3>Sources</h3>
-          {sources.map((s) => (
-            <p key={s.id} className="source-line">
-              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
-            </p>
-          ))}
-        </div>
+        {games && games.length > 0 && (
+          <div>
+            <h3>Les jeux</h3>
+            {games.map((g) => (
+              <p key={g.id} className="game-line">
+                <b>{g.name}</b> ({g.platform}, {g.years}). {g.summary}
+              </p>
+            ))}
+          </div>
+        )}
+        {sources && sources.length > 0 && (
+          <div>
+            <h3>Sources</h3>
+            {sources.map((s) => (
+              <p key={s.id} className="source-line">
+                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+              </p>
+            ))}
+          </div>
+        )}
         <div>
           <h3>À propos</h3>
           <p style={{ margin: 0 }}>

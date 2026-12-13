@@ -1,8 +1,8 @@
 import { useMemo, type CSSProperties } from 'react'
-import type { Chronicle, ChronicleEvent, Game, Source } from '../types'
+import type { ChronicleData, ChronicleEvent, Game, Source } from '../types'
 
 interface Props {
-  data: Chronicle
+  data: ChronicleData
   shown: ChronicleEvent[]
   highlighted?: string
 }

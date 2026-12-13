@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ere-x",
+    "name": "L'ère χ",
+    "title": "Chronique de l'ère χ",
+    "period": "Des siècles avant la saga principale",
+    "summary": "Les événements de Kingdom Hearts χ, Unchained χ, Union χ et Dark Road, dans l'ordre de l'histoire, avec le jeu où chacun se produit.",
+    "published": true
+  },
+  {
+    "id": "saga-xehanort",
+    "name": "La saga de Xehanort",
+    "title": "Chronique de la saga de Xehanort",
+    "period": "De Birth by Sleep à Kingdom Hearts III",
+    "summary": "La saga principale (Dark Seeker Saga) : Sora, Riku et Kairi face aux plans de Xehanort, jusqu'à la dernière Guerre des Keyblades.",
+    "published": false
+  },
+  {
+    "id": "lost-master",
+    "name": "L'arc Lost Master",
+    "title": "Chronique de l'arc Lost Master",
+    "period": "Depuis Melody of Memory",
+    "summary": "Le nouvel arc ouvert par Kingdom Hearts Melody of Memory et poursuivi par Kingdom Hearts IV.",
+    "published": false
+  }
+]

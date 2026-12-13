@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Chronicle;
 use App\Entity\Event;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -20,9 +21,14 @@ class EventRepository extends ServiceEntityRepository
      *
      * @return list<Event>
      */
-    public function findChronological(): array
+    public function findChronological(?Chronicle $chronicle = null): array
     {
-        return $this->createQueryBuilder('e')
+        $qb = $this->createQueryBuilder('e');
+        if ($chronicle) {
+            $qb->andWhere('era.chronicle = :chronicle')->setParameter('chronicle', $chronicle);
+        }
+
+        return $qb
             ->addSelect('era', 'eg', 'g', 'es', 's')
             ->innerJoin('e.era', 'era')
             ->leftJoin('e.eventGames', 'eg')

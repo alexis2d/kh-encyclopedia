@@ -1,14 +1,19 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 
 interface Props {
-  stats: { events: number; games: number; eras: number } | null
+  title: string
+  lede?: string
+  stats?: { value: number; label: string }[]
+  /** Affiche le lien de retour vers l'accueil. */
+  back?: boolean
   children?: ReactNode
 }
 
-/** Bandeau « Daybreak Town à l'aube » : titre, compteurs et carte. */
-export default function SkyHeader({ stats, children }: Props) {
+/** Bandeau « Daybreak Town à l'aube » : titre, compteurs et contenu libre (carte…). */
+export default function SkyHeader({ title, lede, stats, back, children }: Props) {
   return (
-    <header className="band">
+    <header className={children ? 'band' : 'band bare'}>
       <svg className="sky" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1">
@@ -24,19 +29,24 @@ export default function SkyHeader({ stats, children }: Props) {
         />
       </svg>
       <div className="wrap">
+        {back && (
+          <nav className="crumbs" aria-label="Fil d'Ariane">
+            <Link to="/">← Encyclopédie Kingdom Hearts</Link>
+          </nav>
+        )}
         <div className="top">
           <div>
-            <h1>Chronique de l'ère χ</h1>
-            <p className="lede">
-              Les événements de Kingdom Hearts χ, Unchained χ, Union χ et Dark Road, dans l'ordre de l'histoire, avec
-              le jeu où chacun se produit.
-            </p>
+            <h1>{title}</h1>
+            {lede && <p className="lede">{lede}</p>}
           </div>
           {stats && (
             <div className="stats">
-              <div><b>{stats.events}</b>événements</div>
-              <div><b>{stats.games}</b>jeux</div>
-              <div><b>{stats.eras}</b>époques</div>
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <b>{s.value}</b>
+                  {s.label}
+                </div>
+              ))}
             </div>
           )}
         </div>

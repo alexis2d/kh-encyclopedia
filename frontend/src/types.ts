@@ -14,8 +14,29 @@ export interface Game {
   sources: Link[]
 }
 
+/** Une grande partie de l'histoire : l'ère χ, la saga de Xehanort… */
+export interface Chronicle {
+  /** Slug utilisé dans l'URL /chroniques/:id. */
+  id: string
+  /** Nom court, pour l'accueil. */
+  name: string
+  /** Titre de la page de la chronique. */
+  title: string
+  period: string
+  summary: string
+  /** Faux tant que la chronique n'est pas rédigée. */
+  published: boolean
+}
+
+export interface ChronicleSummary extends Chronicle {
+  stats: { eras: number; events: number }
+  /** Ids des jeux présents dans la chronique. */
+  games: string[]
+}
+
 export interface Era {
   id: string
+  chronicle: string
   name: string
   summary: string
 }
@@ -37,10 +58,21 @@ export interface Source extends Link {
   id: string
 }
 
-export interface Chronicle {
+/** GET /api/chronicles */
+export interface HomeData {
+  /** Dans l'ordre de l'histoire. */
+  chronicles: ChronicleSummary[]
+  games: Game[]
+}
+
+/** GET /api/chronicles/:id */
+export interface ChronicleData {
+  chronicle: Chronicle
+  /** Seulement les jeux présents dans la chronique. */
   games: Game[]
   eras: Era[]
   /** Déjà triés dans l'ordre de l'histoire par l'API. */
   events: ChronicleEvent[]
+  /** Seulement les sources citées dans la chronique. */
   sources: Source[]
 }

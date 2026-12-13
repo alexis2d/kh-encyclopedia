@@ -2,6 +2,7 @@
 
 namespace App\Command;
 
+use App\Entity\Chronicle;
 use App\Entity\Era;
 use App\Entity\Event;
 use App\Entity\EventGame;
@@ -18,7 +19,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Charge data/games.json, data/events.json et data/sources.json en base.
+ * Charge data/chronicles.json, data/games.json, data/events.json et data/sources.json en base.
  * Remplace tout le contenu existant.
  */
 #[AsCommand(name: 'app:import-data', description: 'Importe la chronique depuis les fichiers JSON du dossier data/')]
@@ -51,12 +52,25 @@ final class ImportDataCommand extends Command
 
         $dir = rtrim($input->getOption('dir'), '/\\');
         $gamesData = $this->readJson("$dir/games.json");
+        $chroniclesData = $this->readJson("$dir/chronicles.json");
         $eventsData = $this->readJson("$dir/events.json");
         $sourcesData = $this->readJson("$dir/sources.json");
 
-        $this->em->wrapInTransaction(function () use ($gamesData, $eventsData, $sourcesData): void {
-            foreach ([EventGame::class, EventSource::class, Event::class, Era::class, Game::class, Source::class] as $class) {
+        $this->em->wrapInTransaction(function () use ($chroniclesData, $gamesData, $eventsData, $sourcesData): void {
+            foreach ([EventGame::class, EventSource::class, Event::class, Era::class, Chronicle::class, Game::class, Source::class] as $class) {
                 $this->em->createQuery("DELETE FROM $class x")->execute();
+            }
+
+            $chronicles = [];
+            foreach (array_values($chroniclesData) as $i => $c) {
+                $chronicles[$c['id']] = (new Chronicle($c['id']))
+                    ->setPosition($i)
+                    ->setName($c['name'])
+                    ->setTitle($c['title'])
+                    ->setPeriod($c['period'])
+                    ->setSummary($c['summary'])
+                    ->setPublished($c['published'] ?? false);
+                $this->em->persist($chronicles[$c['id']]);
             }
 
             $games = [];
@@ -82,7 +96,8 @@ final class ImportDataCommand extends Command
 
             $eras = [];
             foreach (array_values($eventsData['eras']) as $i => $e) {
-                $eras[$e['id']] = (new Era($e['id']))->setPosition($i)->setName($e['name'])->setSummary($e['summary']);
+                $chronicle = $chronicles[$e['chronicle'] ?? ''] ?? throw new \RuntimeException("Époque {$e['id']} : chronique inconnue « ".($e['chronicle'] ?? '')." »");
+                $eras[$e['id']] = (new Era($e['id'], $chronicle))->setPosition($i)->setName($e['name'])->setSummary($e['summary']);
                 $this->em->persist($eras[$e['id']]);
             }
 
@@ -106,8 +121,8 @@ final class ImportDataCommand extends Command
         });
 
         $io->success(sprintf(
-            '%d jeux, %d époques, %d événements et %d sources importés.',
-            count($gamesData), count($eventsData['eras']), count($eventsData['events']), count($sourcesData),
+            '%d chroniques, %d jeux, %d époques, %d événements et %d sources importés.',
+            count($chroniclesData), count($gamesData), count($eventsData['eras']), count($eventsData['events']), count($sourcesData),
         ));
 
         return Command::SUCCESS;

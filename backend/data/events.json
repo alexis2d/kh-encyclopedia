@@ -1,10 +1,10 @@
 {
   "eras": [
-    { "id": "contes", "name": "L'Âge des contes", "summary": "Des centaines d'années avant la série principale. Les Foretellers dirigent les Unions à Daybreak Town." },
-    { "id": "guerre", "name": "La Guerre des Keyblades", "summary": "Le conflit annoncé par le Livre des Prophéties éclate." },
-    { "id": "donnees", "name": "Le Daybreak Town numérique", "summary": "Après la guerre, les Dandelions vivent dans une copie de données de la ville." },
-    { "id": "chute", "name": "La chute de Daybreak Town", "summary": "Le monde de données s'effondre et les chefs d'Union s'échappent vers d'autres époques." },
-    { "id": "xehanort", "name": "La jeunesse de Xehanort", "summary": "Des siècles plus tard, à Scala ad Caelum, la ville bâtie sur les ruines de Daybreak Town." }
+    { "id": "contes", "chronicle": "ere-x", "name": "L'Âge des contes", "summary": "Des centaines d'années avant la série principale. Les Foretellers dirigent les Unions à Daybreak Town." },
+    { "id": "guerre", "chronicle": "ere-x", "name": "La Guerre des Keyblades", "summary": "Le conflit annoncé par le Livre des Prophéties éclate." },
+    { "id": "donnees", "chronicle": "ere-x", "name": "Le Daybreak Town numérique", "summary": "Après la guerre, les Dandelions vivent dans une copie de données de la ville." },
+    { "id": "chute", "chronicle": "ere-x", "name": "La chute de Daybreak Town", "summary": "Le monde de données s'effondre et les chefs d'Union s'échappent vers d'autres époques." },
+    { "id": "xehanort", "chronicle": "ere-x", "name": "La jeunesse de Xehanort", "summary": "Des siècles plus tard, à Scala ad Caelum, la ville bâtie sur les ruines de Daybreak Town." }
   ],
   "events": [
     {
