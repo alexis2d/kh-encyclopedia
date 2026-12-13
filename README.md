@@ -59,3 +59,8 @@ Tables : `chronicle`, `era`, `event`, `event_game`, `game`, `source`, `event_sou
 - `event.characters` est une liste JSON de noms ; `game.sources` une liste JSON de liens.
 
 Les fichiers `backend/data/*.json` restent la source d'import (`chronicles.json`, `games.json`, `events.json`, `sources.json` ; chaque époque d'`events.json` indique sa `chronicle`). L'interface d'administration écrira directement en base.
+
+## Polices
+
+- **Titres** : [Kingdom Hearts](https://www.dafont.com/kingdom-hearts.font), par Eliot Truelove (donationware), dans `frontend/src/assets/fonts/`. Elle n'a ni accents, ni χ, ni la plupart des signes de ponctuation : le composant `KhText` affiche les titres sans accents (é → e) et χ devient X ; le texte d'origine reste accessible aux lecteurs d'écran. La ponctuation absente est prise dans Georgia.
+- **Texte courant** : Inter (Google Fonts) ; Cinzel pour les compteurs.

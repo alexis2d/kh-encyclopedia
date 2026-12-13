@@ -1,4 +1,5 @@
 import type { Game, Source } from '../types'
+import KhText from './KhText'
 
 interface Props {
   games?: Game[]
@@ -11,7 +12,7 @@ export default function SiteFooter({ games, sources }: Props) {
       <div className="wrap">
         {games && games.length > 0 && (
           <div>
-            <h3>Les jeux</h3>
+            <h3><KhText>Les jeux</KhText></h3>
             {games.map((g) => (
               <p key={g.id} className="game-line">
                 <b>{g.name}</b> ({g.platform}, {g.years}). {g.summary}
@@ -21,7 +22,7 @@ export default function SiteFooter({ games, sources }: Props) {
         )}
         {sources && sources.length > 0 && (
           <div>
-            <h3>Sources</h3>
+            <h3><KhText>Sources</KhText></h3>
             {sources.map((s) => (
               <p key={s.id} className="source-line">
                 <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
@@ -30,10 +31,17 @@ export default function SiteFooter({ games, sources }: Props) {
           </div>
         )}
         <div>
-          <h3>À propos</h3>
+          <h3><KhText>À propos</KhText></h3>
           <p style={{ margin: 0 }}>
             Encyclopédie de fans, version MVP. Les noms propres suivent les versions anglaises quand la traduction
             française officielle n'est pas vérifiée. Les jeux mobiles sont aujourd'hui fermés et retirés des boutiques.
+          </p>
+          <p style={{ margin: '8px 0 0' }}>
+            Police des titres :{' '}
+            <a href="https://www.dafont.com/kingdom-hearts.font" target="_blank" rel="noopener noreferrer">
+              Kingdom Hearts
+            </a>{' '}
+            par Eliot Truelove.
           </p>
         </div>
       </div>

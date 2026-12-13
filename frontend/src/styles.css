@@ -1,8 +1,17 @@
+/* Police de la licence : « Kingdom Hearts » par Eliot Truelove (donationware),
+   https://www.dafont.com/kingdom-hearts.font. Elle n'a ni accents, ni χ, ni ponctuation
+   courante : ces caractères sont pris dans la police suivante de la pile (Cinzel). */
+@font-face {
+  font-family: 'Kingdom Hearts';
+  src: url('./assets/fonts/kingdom-hearts.ttf') format('truetype');
+  font-display: swap;
+}
+
 /* VOICE everyday reference for fans, calm and readable
    IDEA a page of the Book of Prophecies: a chronicle laid out over Daybreak Town at dawn
    PICTURE a swimlane map, one lane per game, one mark per event, across the five eras
    COLOUR white ground, deep dawn-blue band, one colour per game
-   TYPE Cinzel for titles + Inter for text */
+   TYPE Kingdom Hearts (licence) for every heading, Cinzel for figures + Inter for text */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #0d111c);
@@ -13,13 +22,16 @@
   --band: #13294b;
   --band2: #1c3a66;
   --sky: #f6c9a0;
+  /* Repli sur Georgia (minuscules) pour la ponctuation absente de la police : apostrophe, virgule… */
+  --title-font: 'Kingdom Hearts', Georgia, serif;
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
-h1, h2, h3 { font-family: Cinzel, Georgia, serif; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
+/* La police n'existe qu'en Regular : pas de gras synthétique. */
+h1, h2, h3 { font-family: var(--title-font); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
 a { color: inherit; }
 
 .band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px); }
@@ -31,7 +43,7 @@ header.band { background: linear-gradient(180deg, var(--band) 0%, var(--band2) 7
 header.band.bare { padding-bottom: 130px; }
 header .sky { position: absolute; inset: auto 0 0 0; height: 120px; pointer-events: none; opacity: 0.9; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; position: relative; }
-h1 { font-size: clamp(32px, 5vw, 50px); text-wrap: balance; }
+h1 { font-size: clamp(38px, 6vw, 60px); text-wrap: balance; }
 .lede { max-width: 58ch; color: #d7def0; margin: 10px 0 0; }
 .stats { display: flex; gap: 24px; font-size: 14px; color: #d7def0; }
 .stats b { display: block; font: 700 30px/1 Cinzel, Georgia, serif; color: #fff; }
@@ -61,12 +73,13 @@ input[type='search'] { flex: 1 1 220px; min-height: 44px; font: 16px Inter, sans
 /* Chronique */
 main .era { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 28px; padding-block: 28px; border-bottom: 1px solid var(--line); }
 .era-h { align-self: start; position: sticky; top: 84px; }
-.era-h h2 { font-size: 24px; }
+.era-h h2 { font-size: 30px; }
 .era-h p { color: var(--mute); font-size: 15px; margin: 8px 0 0; }
 .list { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
 .ev { position: relative; padding: 0 0 22px 26px; scroll-margin-top: 90px; }
 .ev::before { content: ''; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 0 3px var(--bg); }
-.ev h3 { font-family: Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.3; }
+/* Les titres d'événements sont des phrases : texte courant, pas la police de la licence. */
+.ev h3 { font-family: Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.3; letter-spacing: 0; }
 .ev .n { color: var(--mute); font-weight: 500; margin-right: 6px; font-variant-numeric: tabular-nums; }
 .ev p { margin: 6px 0 8px; max-width: 70ch; }
 .ev .note { font-size: 14px; color: var(--mute); border-left: 3px solid var(--line); padding-left: 10px; }
@@ -83,7 +96,7 @@ main .era { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr)
 .crumbs a:hover, .crumbs a:focus-visible { color: #fff; text-decoration: underline; }
 
 /* Accueil : les chroniques posées sur une frise */
-.section-title { font-size: 26px; margin-bottom: 28px; }
+.section-title { font-size: 34px; margin-bottom: 28px; }
 .sagas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: 24px; position: relative; }
 .sagas::before { content: ''; position: absolute; left: 0; right: 0; top: 19px; border-top: 2px solid var(--line); }
 .saga { position: relative; padding-top: 52px; }
@@ -92,7 +105,7 @@ a.saga-card:hover, a.saga-card:focus-visible { border-color: #6aa0ff; outline: n
 a.saga-card:focus-visible { outline: 3px solid #6aa0ff; outline-offset: 2px; }
 .saga-n { position: absolute; top: 0; left: 22px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 18px Cinzel, Georgia, serif; color: #fff; background: var(--band2); box-shadow: 0 0 0 5px var(--bg); }
 .saga-period { margin: 0 0 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mute); }
-.saga h3 { font-size: 24px; }
+.saga h3 { font-size: 32px; }
 .saga-summary { margin: 10px 0 12px; }
 .saga-foot { margin: auto 0 0; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--mute); }
 .saga-cta { font-weight: 600; color: var(--ink); }
@@ -104,7 +117,7 @@ a.saga-card:focus-visible { outline: 3px solid #6aa0ff; outline-offset: 2px; }
 /* Pied de page */
 footer { color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
 footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 24px; }
-footer h3 { font-family: Inter, sans-serif; font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+footer h3 { font-size: 20px; color: var(--ink); margin-bottom: 6px; }
 footer .game-line { margin: 0 0 10px; }
 footer .game-line b { color: var(--ink); }
 footer .source-line { margin: 0 0 6px; }
@@ -126,3 +139,6 @@ footer .source-line { margin: 0 0 6px; }
 @media (prefers-reduced-motion: no-preference) {
   .dot { transition: transform 0.15s; }
 }
+
+/* Texte lu par les lecteurs d'écran mais non affiché (voir KhText). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

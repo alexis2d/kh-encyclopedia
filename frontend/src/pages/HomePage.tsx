@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { fetchHome } from '../api'
 import SiteFooter from '../components/SiteFooter'
 import SkyHeader from '../components/SkyHeader'
+import KhText from '../components/KhText'
 import type { ChronicleSummary, Game } from '../types'
 import { useApi } from '../useApi'
 
@@ -35,7 +36,7 @@ export default function HomePage() {
 
       <main className="band">
         <div className="wrap">
-          <h2 className="section-title">L'histoire, dans l'ordre</h2>
+          <h2 className="section-title"><KhText>L'histoire, dans l'ordre</KhText></h2>
           {state.status === 'loading' && <p className="empty">Chargement…</p>}
           {(state.status === 'error' || state.status === 'not-found') && (
             <p className="empty">
@@ -62,7 +63,7 @@ function ChronicleCard({ chronicle: c, n, games }: { chronicle: ChronicleSummary
     <>
       <span className="saga-n" aria-hidden="true">{n}</span>
       <p className="saga-period">{c.period}</p>
-      <h3>{c.name}</h3>
+      <h3><KhText>{c.name}</KhText></h3>
       <p className="saga-summary">{c.summary}</p>
       {c.games.length > 0 && (
         <div className="tags">

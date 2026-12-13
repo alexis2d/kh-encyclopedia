@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import type { ChronicleData, ChronicleEvent, Game, Source } from '../types'
+import KhText from './KhText'
 
 interface Props {
   data: ChronicleData
@@ -25,7 +26,7 @@ export default function Timeline({ data, shown, highlighted }: Props) {
   return sections.map(({ era, list }) => (
     <section className="era" id={era.id} key={era.id}>
       <div className="era-h">
-        <h2>{era.name}</h2>
+        <h2><KhText>{era.name}</KhText></h2>
         <p>{era.summary}</p>
       </div>
       <ol className="list">

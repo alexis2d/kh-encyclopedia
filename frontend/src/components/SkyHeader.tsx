@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import KhText from './KhText'
 
 interface Props {
   title: string
@@ -36,7 +37,7 @@ export default function SkyHeader({ title, lede, stats, back, children }: Props)
         )}
         <div className="top">
           <div>
-            <h1>{title}</h1>
+            <h1><KhText>{title}</KhText></h1>
             {lede && <p className="lede">{lede}</p>}
           </div>
           {stats && (
