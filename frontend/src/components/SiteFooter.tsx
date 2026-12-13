@@ -41,7 +41,11 @@ export default function SiteFooter({ games, sources }: Props) {
             <a href="https://www.dafont.com/kingdom-hearts.font" target="_blank" rel="noopener noreferrer">
               Kingdom Hearts
             </a>{' '}
-            par Eliot Truelove.
+            par Eliot Truelove. Police du texte :{' '}
+            <a href="https://fonts.google.com/specimen/Yomogi" target="_blank" rel="noopener noreferrer">
+              Yomogi
+            </a>{' '}
+            par Satsuyako (SIL Open Font License).
           </p>
         </div>
       </div>

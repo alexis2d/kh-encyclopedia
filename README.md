@@ -62,5 +62,5 @@ Les fichiers `backend/data/*.json` restent la source d'import (`chronicles.json`
 
 ## Polices
 
-- **Titres** : [Kingdom Hearts](https://www.dafont.com/kingdom-hearts.font), par Eliot Truelove (donationware), dans `frontend/src/assets/fonts/`. Elle n'a ni accents, ni χ, ni la plupart des signes de ponctuation : le composant `KhText` affiche les titres sans accents (é → e) et χ devient X ; le texte d'origine reste accessible aux lecteurs d'écran. La ponctuation absente est prise dans Georgia.
-- **Texte courant** : Inter (Google Fonts) ; Cinzel pour les compteurs.
+- **Titres** : [Kingdom Hearts](https://www.dafont.com/kingdom-hearts.font), par Eliot Truelove (donationware), dans `frontend/src/assets/fonts/`. Elle n'a ni accents, ni χ, ni la plupart des signes de ponctuation : le composant `KhText` affiche les titres sans accents (é → e) et χ devient X ; le texte d'origine reste accessible aux lecteurs d'écran. La ponctuation absente est prise dans Georgia. Les titres d'événements, qui sont des phrases, n'utilisent pas cette police.
+- **Tout le reste** (texte courant, titres d'événements, filtres, compteurs) : [Yomogi](https://fonts.google.com/specimen/Yomogi), par Satsuyako (Google Fonts, SIL Open Font License), proche de la police des sous-titres de films japonais, avec les accents en plus. Elle n'a qu'une graisse : le gras synthétique est désactivé.
