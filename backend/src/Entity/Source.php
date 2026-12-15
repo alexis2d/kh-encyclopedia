@@ -12,7 +12,6 @@ class Source
     #[ORM\Column(length: 64)]
     private string $id;
 
-    /** Ordre d'affichage dans la liste des sources. */
     #[ORM\Column]
     private int $position = 0;
 

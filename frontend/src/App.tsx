@@ -4,7 +4,6 @@ import ChroniclePage from './pages/ChroniclePage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 
-/** La clé remet à zéro filtres et recherche quand on change de chronique. */
 function ChronicleRoute() {
   const { id = '' } = useParams()
   return <ChroniclePage key={id} id={id} />

@@ -7,7 +7,6 @@ interface GameFilterProps {
   onToggle: (gameId: string) => void
 }
 
-/** Un interrupteur par jeu ; aucun coché = tous les jeux. */
 export function GameFilter({ games, active, onToggle }: GameFilterProps) {
   return (
     <div className="game-filter" role="group" aria-label="Filtrer par jeu">

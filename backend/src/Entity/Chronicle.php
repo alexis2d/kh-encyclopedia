@@ -6,10 +6,6 @@ use App\Repository\ChronicleRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * Une grande partie de l'histoire (l'ère χ, la saga de Xehanort…), regroupant des époques.
- * L'id sert de slug dans l'URL : /chroniques/{id}.
- */
 #[ORM\Entity(repositoryClass: ChronicleRepository::class)]
 class Chronicle
 {
@@ -17,15 +13,12 @@ class Chronicle
     #[ORM\Column(length: 64)]
     private string $id;
 
-    /** Rang dans l'histoire complète. */
     #[ORM\Column]
     private int $position = 0;
 
-    /** Nom court, pour l'accueil : « L'ère χ ». */
     #[ORM\Column(length: 255)]
     private string $name = '';
 
-    /** Titre de la page : « Chronique de l'ère χ ». */
     #[ORM\Column(length: 255)]
     private string $title = '';
 
@@ -35,7 +28,6 @@ class Chronicle
     #[ORM\Column(type: Types::TEXT)]
     private string $summary = '';
 
-    /** Faux tant que la chronique n'est pas rédigée : visible sur l'accueil, sans page. */
     #[ORM\Column]
     private bool $published = false;
 

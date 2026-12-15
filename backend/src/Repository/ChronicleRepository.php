@@ -17,11 +17,7 @@ class ChronicleRepository extends ServiceEntityRepository
         parent::__construct($registry, Chronicle::class);
     }
 
-    /**
-     * Nombre d'époques et d'événements par chronique.
-     *
-     * @return array<string, array{eras: int, events: int}>
-     */
+    /** @return array<string, array{eras: int, events: int}> */
     public function countsByChronicle(): array
     {
         $rows = $this->getEntityManager()->createQuery(sprintf(
@@ -39,11 +35,7 @@ class ChronicleRepository extends ServiceEntityRepository
         return $counts;
     }
 
-    /**
-     * Ids des jeux présents dans chaque chronique, dans l'ordre d'affichage des jeux.
-     *
-     * @return array<string, list<string>>
-     */
+    /** @return array<string, list<string>> */
     public function gameIdsByChronicle(): array
     {
         $rows = $this->getEntityManager()->createQuery(sprintf(

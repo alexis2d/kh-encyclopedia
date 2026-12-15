@@ -9,7 +9,6 @@ import SkyHeader from '../components/SkyHeader'
 import type { ChronicleSummary, Game } from '../types'
 import { useApi } from '../useApi'
 
-/** Accueil : l'histoire complète, découpée en chroniques dans l'ordre où elle se déroule. */
 export default function HomePage() {
   const state = useApi('home', fetchHome)
 

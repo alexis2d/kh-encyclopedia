@@ -9,7 +9,6 @@ interface Props {
 
 const pct = (x: number) => `${(x * 100).toFixed(2)}%`
 
-/** Un couloir par jeu, un point par événement, les époques en graduations. */
 export default function ChronicleMap({ games, eras, events, onSelect }: Props) {
   const n = events.length
   if (!n) return null

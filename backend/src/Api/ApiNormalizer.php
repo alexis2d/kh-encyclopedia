@@ -8,9 +8,6 @@ use App\Entity\Event;
 use App\Entity\Game;
 use App\Entity\Source;
 
-/**
- * Format JSON de l'API : le même que celui des fichiers data/*.json.
- */
 final class ApiNormalizer
 {
     public function chronicle(Chronicle $c): array

@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-/** Lien ordonné événement ↔ jeu (table event_game). */
 #[ORM\Entity]
 class EventGame
 {

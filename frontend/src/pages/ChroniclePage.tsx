@@ -15,7 +15,6 @@ import NotFoundPage from './NotFoundPage'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Une chronique : carte par jeu, filtres et événements groupés par époque. */
 export default function ChroniclePage({ id }: { id: string }) {
   const state = useApi(id, fetchChronicle)
   const data = state.status === 'ok' ? state.data : null
@@ -24,7 +23,6 @@ export default function ChroniclePage({ id }: { id: string }) {
   const navigate = useNavigate()
   const [active, setActive] = useState<Set<string>>(() => new Set())
   const [query, setQuery] = useState('')
-  // `seq` force le défilement même si on vise deux fois le même événement.
   const [target, setTarget] = useState<{ id: string; seq: number } | null>(null)
 
   const jump = useCallback((eventId: string) => {
@@ -33,9 +31,7 @@ export default function ChroniclePage({ id }: { id: string }) {
     setTarget((t) => ({ id: eventId, seq: (t?.seq ?? 0) + 1 }))
   }, [])
 
-  // L'ancre de l'URL (#id) désigne l'événement à afficher : au chargement, au retour arrière,
-  // sur un lien collé… Le clic sur la carte passe aussi par là. On s'y cale pendant le rendu,
-  // une fois par nouvelle ancre, dès que les données sont là.
+  // L'ancre (#id) désigne l'événement visé, qu'elle vienne d'un lien, de l'historique ou de la carte.
   const hashId = decodeURIComponent(hash.slice(1))
   const [handledHash, setHandledHash] = useState('')
   if (data && hashId && hashId !== handledHash) {
@@ -46,7 +42,6 @@ export default function ChroniclePage({ id }: { id: string }) {
   const select = (eventId: string) =>
     eventId === hashId ? jump(eventId) : navigate({ hash: eventId }, { replace: true, preventScrollReset: true })
 
-  // Défile après le rendu qui a vidé les filtres : l'élément existe alors forcément.
   useEffect(() => {
     if (!target) return
     document.getElementById(target.id)?.scrollIntoView({

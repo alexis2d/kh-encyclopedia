@@ -7,9 +7,6 @@ namespace DoctrineMigrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/**
- * Auto-generated Migration: Please modify to your needs!
- */
 final class Version20261207181137 extends AbstractMigration
 {
     public function getDescription(): string
@@ -19,7 +16,6 @@ final class Version20261207181137 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        // this up() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE TABLE era (id VARCHAR(64) NOT NULL, position INT NOT NULL, name VARCHAR(255) NOT NULL, summary TEXT NOT NULL, PRIMARY KEY (id))');
         $this->addSql('CREATE TABLE event (id VARCHAR(128) NOT NULL, sort_order INT NOT NULL, title VARCHAR(255) NOT NULL, summary TEXT NOT NULL, characters JSON NOT NULL, note TEXT DEFAULT NULL, era_id VARCHAR(64) NOT NULL, PRIMARY KEY (id))');
         $this->addSql('CREATE INDEX IDX_3BAE0AA7707300A145AFA4EA ON event (era_id, sort_order)');
@@ -41,7 +37,6 @@ final class Version20261207181137 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('ALTER TABLE event DROP CONSTRAINT FK_3BAE0AA7707300A1');
         $this->addSql('ALTER TABLE event_game DROP CONSTRAINT FK_3CE07D2771F7E88B');
         $this->addSql('ALTER TABLE event_game DROP CONSTRAINT FK_3CE07D27E48FD905');

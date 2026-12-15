@@ -13,7 +13,6 @@ class Game
     #[ORM\Column(length: 32)]
     private string $id;
 
-    /** Ordre d'affichage (couloirs de la carte, filtres, pied de page). */
     #[ORM\Column]
     private int $position = 0;
 

@@ -7,10 +7,6 @@ export type ApiState<T> =
   | { status: 'not-found' }
   | { status: 'ok'; data: T }
 
-/**
- * Charge `load(key)` ; relance quand la clé change, annule à la sortie.
- * `load` doit être stable (une fonction de module, pas une fonction fléchée créée au rendu).
- */
 export function useApi<T>(key: string, load: (key: string, signal: AbortSignal) => Promise<T>): ApiState<T> {
   const [state, setState] = useState<{ key: string; value: ApiState<T> }>({ key, value: { status: 'loading' } })
 
@@ -31,6 +27,5 @@ export function useApi<T>(key: string, load: (key: string, signal: AbortSignal) 
     return () => ctrl.abort()
   }, [key, load])
 
-  // Tant que la nouvelle clé n'a pas répondu, on n'affiche pas les données de l'ancienne.
   return state.key === key ? state.value : { status: 'loading' }
 }

@@ -12,12 +12,10 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Index(columns: ['era_id', 'sort_order'])]
 class Event
 {
-    /** Slug unique, sert d'ancre #id côté front. */
     #[ORM\Id]
     #[ORM\Column(length: 128)]
     private string $id;
 
-    /** Ordre dans l'histoire au sein de l'époque (espacé de 10). */
     #[ORM\Column(name: 'sort_order')]
     private int $sortOrder = 0;
 
@@ -38,11 +36,7 @@ class Event
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $note = null;
 
-    /**
-     * Jeux où l'événement se produit. L'ordre compte : le premier donne sa couleur à l'événement.
-     *
-     * @var Collection<int, EventGame>
-     */
+    /** @var Collection<int, EventGame> */
     #[ORM\OneToMany(targetEntity: EventGame::class, mappedBy: 'event', cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $eventGames;
@@ -98,8 +92,7 @@ class Event
         }
         $this->eventGames->clear();
         foreach (array_values($games) as $i => $game) {
-            // Réutilise le lien existant : recréer la même clé (event, game) échouerait au flush,
-            // car Doctrine exécute les INSERT avant les DELETE.
+            // Doctrine insère avant de supprimer : recréer le même lien violerait la clé primaire.
             $link = $existing[$game->getId()] ?? new EventGame($this, $game);
             $this->eventGames->add($link->setPosition($i));
         }

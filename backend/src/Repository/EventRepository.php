@@ -15,12 +15,7 @@ class EventRepository extends ServiceEntityRepository
         parent::__construct($registry, Event::class);
     }
 
-    /**
-     * Tous les événements dans l'ordre de l'histoire : époque, puis ordre interne.
-     * Jeux et sources sont chargés dans la même requête.
-     *
-     * @return list<Event>
-     */
+    /** @return list<Event> */
     public function findChronological(?Chronicle $chronicle = null): array
     {
         $qb = $this->createQueryBuilder('e');

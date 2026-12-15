@@ -1,7 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
-// En Docker, API_TARGET pointe vers le service backend ; hors Docker, vers le port publié.
 const apiTarget = process.env.API_TARGET ?? 'http://localhost:8000'
 
 export default defineConfig({

@@ -4,7 +4,6 @@ import { scrollToId } from '../scroll'
 import { useApi } from '../useApi'
 import KhText from './KhText'
 
-/** Barre du haut : logo et menu, une entrée par chronique publiée. */
 export default function SiteNav() {
   const state = useApi('home', fetchHome)
   const published = state.status === 'ok' ? state.data.chronicles.filter((c) => c.published) : []

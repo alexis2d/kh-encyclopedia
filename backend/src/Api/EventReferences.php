@@ -6,14 +6,10 @@ use App\Entity\Event;
 use App\Entity\Game;
 use App\Entity\Source;
 
-/**
- * Jeux et sources cités par une liste d'événements, sans doublon, dans leur ordre d'affichage.
- */
 final class EventReferences
 {
     /**
      * @param iterable<Event> $events
-     *
      * @return list<Game>
      */
     public function games(iterable $events): array
@@ -31,7 +27,6 @@ final class EventReferences
 
     /**
      * @param iterable<Event> $events
-     *
      * @return list<Source>
      */
     public function sources(iterable $events): array

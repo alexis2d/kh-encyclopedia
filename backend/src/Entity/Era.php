@@ -13,7 +13,6 @@ class Era
     #[ORM\Column(length: 64)]
     private string $id;
 
-    /** Rang chronologique de l'époque dans l'histoire. */
     #[ORM\Column]
     private int $position = 0;
 

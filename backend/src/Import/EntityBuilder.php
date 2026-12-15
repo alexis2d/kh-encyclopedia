@@ -8,14 +8,9 @@ use App\Entity\Event;
 use App\Entity\Game;
 use App\Entity\Source;
 
-/**
- * Transforme un DataSet en entités liées entre elles, en vérifiant les références.
- */
 final class EntityBuilder
 {
-    /**
-     * @return list<Chronicle|Game|Source|Era|Event> dans l'ordre où les persister
-     */
+    /** @return list<Chronicle|Game|Source|Era|Event> */
     public function build(DataSet $data): array
     {
         $chronicles = $this->chronicles($data->chronicles);
@@ -96,7 +91,6 @@ final class EntityBuilder
 
     /**
      * @param array<string, Chronicle> $chronicles
-     *
      * @return array<string, Era>
      */
     private function eras(array $rows, array $chronicles): array
@@ -120,7 +114,6 @@ final class EntityBuilder
      * @param array<string, Era>    $eras
      * @param array<string, Game>   $games
      * @param array<string, Source> $sources
-     *
      * @return list<Event>
      */
     private function events(array $rows, array $eras, array $games, array $sources): array

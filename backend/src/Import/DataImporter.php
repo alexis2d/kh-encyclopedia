@@ -11,9 +11,6 @@ use App\Entity\Game;
 use App\Entity\Source;
 use Doctrine\ORM\EntityManagerInterface;
 
-/**
- * Remplace tout le contenu de la base par celui d'un DataSet.
- */
 final class DataImporter
 {
     private const TABLES_IN_DELETE_ORDER = [EventGame::class, EventSource::class, Event::class, Era::class, Chronicle::class, Game::class, Source::class];

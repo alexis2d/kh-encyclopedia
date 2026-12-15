@@ -10,11 +10,9 @@ interface Props {
 
 const UNKNOWN_GAME = { short: '?', color: '#888' }
 
-/** La chronique : un panneau par époque, les événements en registre numéroté. */
 export default function Timeline({ data, shown, highlighted }: Props) {
   const games = useMemo(() => new Map(data.games.map((g) => [g.id, g])), [data.games])
   const sources = useMemo(() => new Map(data.sources.map((s) => [s.id, s])), [data.sources])
-  // Numéro stable dans toute la chronique, même quand des filtres masquent des événements.
   const rank = useMemo(() => new Map(data.events.map((ev, i) => [ev.id, i + 1])), [data.events])
 
   const sections = data.eras

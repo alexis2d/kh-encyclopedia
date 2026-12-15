@@ -2,9 +2,6 @@
 
 namespace App\Import;
 
-/**
- * Contenu brut des fichiers data/*.json.
- */
 final readonly class DataSet
 {
     /**
@@ -12,7 +9,7 @@ final readonly class DataSet
      * @param list<array<string, mixed>>                $games
      * @param list<array<string, mixed>>                $eras
      * @param list<array<string, mixed>>                $events
-     * @param array<string, array<string, mixed>>       $sources    indexées par id
+     * @param array<string, array<string, mixed>>       $sources
      */
     public function __construct(
         public array $chronicles,

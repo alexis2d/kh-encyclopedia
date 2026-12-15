@@ -1,4 +1,3 @@
-# Image de développement : PHP CLI + extensions Symfony/PostgreSQL + Composer.
 FROM php:8.3-cli-alpine
 
 RUN apk add --no-cache icu-dev libzip-dev postgresql-dev git unzip \

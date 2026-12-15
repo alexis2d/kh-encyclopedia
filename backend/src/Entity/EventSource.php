@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-/** Lien ordonné événement ↔ source citée (table event_source). */
 #[ORM\Entity]
 class EventSource
 {

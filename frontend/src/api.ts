@@ -9,7 +9,6 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   return res.json() as Promise<T>
 }
 
-/** Liste des chroniques pour l'accueil (la clé est ignorée : une seule ressource). */
 export const fetchHome = (_key: string, signal?: AbortSignal) => get<HomeData>('chronicles', signal)
 
 export const fetchChronicle = (id: string, signal?: AbortSignal) =>
