@@ -3,17 +3,24 @@
 namespace App\Entity;
 
 use App\Repository\EventRepository;
+use App\Validator\Slug;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EventRepository::class)]
 #[ORM\Index(columns: ['era_id', 'sort_order'])]
+#[UniqueEntity('id', message: 'Cet identifiant est déjà pris.')]
 class Event
 {
     #[ORM\Id]
     #[ORM\Column(length: 128)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 128)]
+    #[Assert\Regex(Slug::PATTERN, message: Slug::MESSAGE)]
     private string $id;
 
     #[ORM\Column(name: 'sort_order')]
@@ -21,16 +28,21 @@ class Event
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
-    private Era $era;
+    #[Assert\NotNull(message: 'Choisissez une époque.')]
+    private ?Era $era;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     private string $title = '';
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank]
     private string $summary = '';
 
     /** @var list<string> */
     #[ORM\Column(type: Types::JSON)]
+    #[Assert\All([new Assert\NotBlank(), new Assert\Length(max: 255)])]
     private array $characters = [];
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -46,7 +58,7 @@ class Event
     #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $eventSources;
 
-    public function __construct(string $id, Era $era)
+    public function __construct(string $id = '', ?Era $era = null)
     {
         $this->id = $id;
         $this->era = $era;
@@ -54,13 +66,19 @@ class Event
         $this->eventSources = new ArrayCollection();
     }
 
+    public function __toString(): string
+    {
+        return $this->title;
+    }
+
     public function getId(): string { return $this->id; }
+    public function setId(string $id): static { $this->id = $id; return $this; }
 
     public function getSortOrder(): int { return $this->sortOrder; }
     public function setSortOrder(int $sortOrder): static { $this->sortOrder = $sortOrder; return $this; }
 
-    public function getEra(): Era { return $this->era; }
-    public function setEra(Era $era): static { $this->era = $era; return $this; }
+    public function getEra(): ?Era { return $this->era; }
+    public function setEra(?Era $era): static { $this->era = $era; return $this; }
 
     public function getTitle(): string { return $this->title; }
     public function setTitle(string $title): static { $this->title = $title; return $this; }
@@ -72,26 +90,27 @@ class Event
     public function getCharacters(): array { return $this->characters; }
 
     /** @param list<string> $characters */
-    public function setCharacters(array $characters): static { $this->characters = $characters; return $this; }
+    public function setCharacters(array $characters): static { $this->characters = array_values($characters); return $this; }
 
     public function getNote(): ?string { return $this->note; }
     public function setNote(?string $note): static { $this->note = $note; return $this; }
 
     /** @return list<Game> */
+    #[Assert\Count(min: 1, minMessage: 'Choisissez au moins un jeu.')]
     public function getGames(): array
     {
-        return array_values($this->eventGames->map(fn (EventGame $eg) => $eg->getGame())->toArray());
+        return array_map(fn (EventGame $link) => $link->getGame(), $this->getGameLinks());
     }
 
-    /** @param list<Game> $games */
-    public function setGames(array $games): static
+    /** @param iterable<Game|null> $games */
+    public function setGames(iterable $games): static
     {
         $existing = [];
         foreach ($this->eventGames as $link) {
             $existing[$link->getGame()->getId()] = $link;
         }
         $this->eventGames->clear();
-        foreach (array_values($games) as $i => $game) {
+        foreach (self::distinct($games) as $i => $game) {
             // Doctrine insère avant de supprimer : recréer le même lien violerait la clé primaire.
             $link = $existing[$game->getId()] ?? new EventGame($this, $game);
             $this->eventGames->add($link->setPosition($i));
@@ -100,25 +119,56 @@ class Event
         return $this;
     }
 
+    /** @return list<EventGame> */
+    public function getGameLinks(): array
+    {
+        return array_values($this->eventGames->toArray());
+    }
+
     /** @return list<Source> */
     public function getSources(): array
     {
-        return array_values($this->eventSources->map(fn (EventSource $es) => $es->getSource())->toArray());
+        return array_map(fn (EventSource $link) => $link->getSource(), $this->getSourceLinks());
     }
 
-    /** @param list<Source> $sources */
-    public function setSources(array $sources): static
+    /** @param iterable<Source|null> $sources */
+    public function setSources(iterable $sources): static
     {
         $existing = [];
         foreach ($this->eventSources as $link) {
             $existing[$link->getSource()->getId()] = $link;
         }
         $this->eventSources->clear();
-        foreach (array_values($sources) as $i => $source) {
+        foreach (self::distinct($sources) as $i => $source) {
             $link = $existing[$source->getId()] ?? new EventSource($this, $source);
             $this->eventSources->add($link->setPosition($i));
         }
 
         return $this;
+    }
+
+    /** @return list<EventSource> */
+    public function getSourceLinks(): array
+    {
+        return array_values($this->eventSources->toArray());
+    }
+
+    /**
+     * @template T of Game|Source
+     *
+     * @param iterable<T|null> $items
+     *
+     * @return list<T>
+     */
+    private static function distinct(iterable $items): array
+    {
+        $unique = [];
+        foreach ($items as $item) {
+            if (null !== $item) {
+                $unique[$item->getId()] ??= $item;
+            }
+        }
+
+        return array_values($unique);
     }
 }

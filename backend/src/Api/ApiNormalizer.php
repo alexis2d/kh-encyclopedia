@@ -49,7 +49,7 @@ final class ApiNormalizer
     {
         return [
             'id' => $e->getId(),
-            'chronicle' => $e->getChronicle()->getId(),
+            'chronicle' => $e->getChronicle()?->getId(),
             'name' => $e->getName(),
             'summary' => $e->getSummary(),
         ];
@@ -60,7 +60,7 @@ final class ApiNormalizer
         return [
             'id' => $e->getId(),
             'order' => $e->getSortOrder(),
-            'era' => $e->getEra()->getId(),
+            'era' => $e->getEra()?->getId(),
             'title' => $e->getTitle(),
             'summary' => $e->getSummary(),
             'games' => array_map(fn (Game $g) => $g->getId(), $e->getGames()),

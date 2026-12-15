@@ -78,6 +78,16 @@ final class EventTest extends TestCase
         self::assertSame($before[0], $this->links('eventSources')[1]);
     }
 
+    public function testDuplicateAndEmptyGamesAreIgnored(): void
+    {
+        $x = new Game('x');
+        $uc = new Game('uc');
+
+        $this->event->setGames([$x, null, $uc, $x]);
+
+        self::assertSame([$x, $uc], $this->event->getGames());
+    }
+
     /** @return list<object> */
     private function links(string $property): array
     {

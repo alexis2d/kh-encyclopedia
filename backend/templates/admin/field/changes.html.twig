@@ -1,0 +1,32 @@
+{% macro show(value) %}
+    {%- if value is null -%}
+        <span class="text-muted">—</span>
+    {%- elseif value is iterable -%}
+        <code>{{ value|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES')) }}</code>
+    {%- elseif value is same as(true) -%}
+        oui
+    {%- elseif value is same as(false) -%}
+        non
+    {%- else -%}
+        {{ value }}
+    {%- endif -%}
+{% endmacro %}
+
+{% if field.value is empty %}
+    <span class="text-muted">Aucun changement enregistré.</span>
+{% else %}
+    <table class="table table-sm">
+        <thead>
+            <tr><th>Champ</th><th>Avant</th><th>Après</th></tr>
+        </thead>
+        <tbody>
+            {% for name, change in field.value %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ _self.show(change.old) }}</td>
+                    <td>{{ _self.show(change.new) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

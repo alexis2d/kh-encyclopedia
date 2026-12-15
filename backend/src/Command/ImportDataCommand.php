@@ -28,17 +28,24 @@ final class ImportDataCommand extends Command
     {
         $this
             ->addOption('dir', null, InputOption::VALUE_REQUIRED, 'Dossier contenant les fichiers JSON', $this->defaultDir)
-            ->addOption('if-empty', null, InputOption::VALUE_NONE, 'Ne rien faire si la base contient déjà des événements');
+            ->addOption('if-empty', null, InputOption::VALUE_NONE, 'Ne rien faire si la base contient déjà des événements')
+            ->addOption('force', null, InputOption::VALUE_NONE, 'Écraser une base déjà remplie, y compris les modifications faites dans l\'admin');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
 
-        if ($input->getOption('if-empty') && !$this->importer->isDatabaseEmpty()) {
-            $io->writeln('Base déjà remplie, import ignoré.');
+        if (!$input->getOption('force') && !$this->importer->isDatabaseEmpty()) {
+            if ($input->getOption('if-empty')) {
+                $io->writeln('Base déjà remplie, import ignoré.');
 
-            return Command::SUCCESS;
+                return Command::SUCCESS;
+            }
+
+            $io->error('La base contient déjà des données, peut-être modifiées dans l\'admin. Relancez avec --force pour les remplacer par les fichiers JSON.');
+
+            return Command::FAILURE;
         }
 
         $data = $this->reader->read($input->getOption('dir'));

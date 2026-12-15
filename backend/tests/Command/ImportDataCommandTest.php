@@ -47,6 +47,25 @@ final class ImportDataCommandTest extends TestCase
         self::assertSame(Command::SUCCESS, $this->tester($em)->execute(['--if-empty' => true]));
     }
 
+    public function testRefusesToOverwriteAFilledDatabase(): void
+    {
+        $em = $this->entityManager(eventCount: 33);
+        $em->expects(self::never())->method('wrapInTransaction');
+
+        $tester = $this->tester($em);
+
+        self::assertSame(Command::FAILURE, $tester->execute([]));
+        self::assertStringContainsString('--force', $tester->getDisplay());
+    }
+
+    public function testForceOverwritesAFilledDatabase(): void
+    {
+        $em = $this->entityManager(eventCount: 33);
+        $em->expects(self::once())->method('wrapInTransaction');
+
+        self::assertSame(Command::SUCCESS, $this->tester($em)->execute(['--force' => true]));
+    }
+
     private function entityManager(int $eventCount): EntityManagerInterface
     {
         $repository = $this->createStub(EntityRepository::class);

@@ -5,7 +5,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-class EventSource
+class EventSource implements OrderedLink
 {
     public function __construct(
         #[ORM\Id]
@@ -25,6 +25,7 @@ class EventSource
 
     public function getEvent(): Event { return $this->event; }
     public function getSource(): Source { return $this->source; }
+    public function getTargetId(): string { return $this->source->getId(); }
     public function getPosition(): int { return $this->position; }
     public function setPosition(int $position): static { $this->position = $position; return $this; }
 }
