@@ -9,6 +9,7 @@ afterEach(() => {
 })
 
 Element.prototype.scrollIntoView = () => {}
+window.scrollTo = () => {}
 
 window.matchMedia ??= (query: string) =>
   ({

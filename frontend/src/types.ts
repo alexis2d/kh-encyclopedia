@@ -63,3 +63,20 @@ export interface ChronicleData {
   events: ChronicleEvent[]
   sources: Source[]
 }
+
+export interface EventLink {
+  id: string
+  title: string
+}
+
+export interface EventPageData {
+  chronicle: Chronicle
+  era: Era | null
+  event: ChronicleEvent & { details: string | null }
+  number: number
+  total: number
+  games: Game[]
+  sources: Source[]
+  previous: EventLink | null
+  next: EventLink | null
+}

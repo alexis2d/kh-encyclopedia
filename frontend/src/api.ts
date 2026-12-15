@@ -1,4 +1,4 @@
-import type { ChronicleData, HomeData } from './types'
+import type { ChronicleData, EventPageData, HomeData } from './types'
 
 export class NotFoundError extends Error {}
 
@@ -13,3 +13,8 @@ export const fetchHome = (_key: string, signal?: AbortSignal) => get<HomeData>('
 
 export const fetchChronicle = (id: string, signal?: AbortSignal) =>
   get<ChronicleData>(`chronicles/${encodeURIComponent(id)}`, signal)
+
+export const eventKey = (chronicleId: string, eventId: string) =>
+  `${encodeURIComponent(chronicleId)}/events/${encodeURIComponent(eventId)}`
+
+export const fetchEvent = (key: string, signal?: AbortSignal) => get<EventPageData>(`chronicles/${key}`, signal)

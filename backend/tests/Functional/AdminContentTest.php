@@ -41,6 +41,15 @@ final class AdminContentTest extends DatabaseTestCase
         self::assertSame(['x', 'uc'], $api['events'][0]['games']);
     }
 
+    public function testTheDetailedStoryCanBeEdited(): void
+    {
+        $this->submitEdit('/admin/event/unions/edit', 'Event', ['details' => 'Un récit plus long.']);
+
+        self::assertSame('Un récit plus long.', $this->em->find(Event::class, 'unions')->getDetails());
+        [$log] = $this->findAll(ChangeLog::class);
+        self::assertSame(['details' => ['old' => null, 'new' => 'Un récit plus long.']], $log->getChanges());
+    }
+
     public function testRemovingASourceIsRecorded(): void
     {
         $this->submitEdit('/admin/event/livre/edit', 'Event', ['sources' => ['wiki']]);

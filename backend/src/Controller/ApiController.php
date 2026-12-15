@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Api\ApiNormalizer;
+use App\Api\EventPosition;
 use App\Api\EventReferences;
 use App\Entity\Chronicle;
 use App\Repository\ChronicleRepository;
@@ -60,6 +61,22 @@ final class ApiController extends AbstractController
             'events' => array_map($this->normalizer->event(...), $list),
             'sources' => array_map($this->normalizer->source(...), $references->sources($list)),
         ]);
+    }
+
+    #[Route('/chronicles/{id}/events/{eventId}', name: 'chronicle_event')]
+    public function chronicleEvent(
+        string $id,
+        string $eventId,
+        ChronicleRepository $chronicles,
+        EventRepository $events,
+    ): JsonResponse {
+        $chronicle = $chronicles->find($id);
+        $position = $chronicle?->isPublished() ? EventPosition::find($events->findChronological($chronicle), $eventId) : null;
+        if (null === $position) {
+            throw $this->createNotFoundException('Événement inconnu.');
+        }
+
+        return $this->json($this->normalizer->eventPage($chronicle, $position));
     }
 
     #[Route('/games', name: 'games')]

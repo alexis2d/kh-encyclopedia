@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchChronicle, fetchHome, NotFoundError } from './api'
+import { eventKey, fetchChronicle, fetchEvent, fetchHome, NotFoundError } from './api'
 import { homeData, jsonResponse } from './test/fixtures'
 
 function stubFetch(response: Response) {
@@ -22,6 +22,14 @@ describe('api', () => {
     await fetchChronicle('a/b?c')
 
     expect(fetch.mock.calls[0][0]).toBe('/api/chronicles/a%2Fb%3Fc')
+  })
+
+  it("charge un point depuis /api/chronicles/{id}/events/{eventId}", async () => {
+    const fetch = stubFetch(jsonResponse({}))
+
+    await fetchEvent(eventKey('ere-x', 'a/b'))
+
+    expect(fetch.mock.calls[0][0]).toBe('/api/chronicles/ere-x/events/a%2Fb')
   })
 
   it('transmet le signal d’annulation', async () => {

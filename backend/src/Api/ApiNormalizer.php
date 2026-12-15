@@ -70,6 +70,28 @@ final class ApiNormalizer
         ];
     }
 
+    public function eventPage(Chronicle $chronicle, EventPosition $position): array
+    {
+        $event = $position->event;
+
+        return [
+            'chronicle' => $this->chronicle($chronicle),
+            'era' => $event->getEra() ? $this->era($event->getEra()) : null,
+            'event' => $this->event($event) + ['details' => $event->getDetails()],
+            'number' => $position->number,
+            'total' => $position->total,
+            'games' => array_map($this->game(...), $event->getGames()),
+            'sources' => array_map($this->source(...), $event->getSources()),
+            'previous' => $this->eventLink($position->previous),
+            'next' => $this->eventLink($position->next),
+        ];
+    }
+
+    private function eventLink(?Event $e): ?array
+    {
+        return $e ? ['id' => $e->getId(), 'title' => $e->getTitle()] : null;
+    }
+
     public function source(Source $s): array
     {
         return [

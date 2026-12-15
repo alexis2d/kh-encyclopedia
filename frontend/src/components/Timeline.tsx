@@ -1,4 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
+import { Link } from 'react-router'
+import { eventPath } from '../paths'
 import type { ChronicleData, ChronicleEvent, Game, Source } from '../types'
 import Panel from './Panel'
 
@@ -34,6 +36,7 @@ export default function Timeline({ data, shown, highlighted }: Props) {
           <EventItem
             key={ev.id}
             ev={ev}
+            href={eventPath(data.chronicle.id, ev.id)}
             n={rank.get(ev.id)!}
             games={games}
             sources={sources}
@@ -47,13 +50,14 @@ export default function Timeline({ data, shown, highlighted }: Props) {
 
 interface ItemProps {
   ev: ChronicleEvent
+  href: string
   n: number
   games: Map<string, Game>
   sources: Map<string, Source>
   highlighted: boolean
 }
 
-function EventItem({ ev, n, games, sources, highlighted }: ItemProps) {
+function EventItem({ ev, href, n, games, sources, highlighted }: ItemProps) {
   const gameOf = (id: string) => games.get(id) ?? { ...UNKNOWN_GAME, short: id }
 
   return (
@@ -64,7 +68,7 @@ function EventItem({ ev, n, games, sources, highlighted }: ItemProps) {
     >
       <h3>
         <span className="n">{n}</span>
-        {ev.title}
+        <Link to={href}>{ev.title}</Link>
       </h3>
       <div className="tags">
         {ev.games.map((id) => (
@@ -100,6 +104,9 @@ function EventItem({ ev, n, games, sources, highlighted }: ItemProps) {
           })}
         </p>
       </div>
+      <Link to={href} className="more">
+        Détails
+      </Link>
     </li>
   )
 }

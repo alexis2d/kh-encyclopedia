@@ -2,9 +2,15 @@ import { render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
 import App from '../App'
-import { chronicleData, homeData, jsonResponse } from './fixtures'
+import { chronicleData, eventPageData, homeData, jsonResponse } from './fixtures'
 
-export function stubApi(routes: Record<string, unknown> = { chronicles: homeData, 'chronicles/ere-x': chronicleData }) {
+const defaultRoutes: Record<string, unknown> = {
+  chronicles: homeData,
+  'chronicles/ere-x': chronicleData,
+  'chronicles/ere-x/events/unions': eventPageData,
+}
+
+export function stubApi(routes = defaultRoutes) {
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string) => {

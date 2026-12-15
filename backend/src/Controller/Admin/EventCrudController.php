@@ -33,7 +33,7 @@ final class EventCrudController extends ContentCrudController
             ->setEntityLabelInSingular('Événement')
             ->setEntityLabelInPlural('Événements')
             ->setDefaultSort([])
-            ->setSearchFields(['id', 'title', 'summary', 'note']);
+            ->setSearchFields(['id', 'title', 'summary', 'details', 'note']);
     }
 
     public function configureFilters(Filters $filters): Filters
@@ -63,6 +63,10 @@ final class EventCrudController extends ContentCrudController
         yield $this->idField('livre-des-propheties');
         yield $this->requiredText('title', 'Titre');
         yield TextareaField::new('summary', 'Résumé')->setFormTypeOption('empty_data', '')->hideOnIndex();
+        yield TextareaField::new('details', 'Récit détaillé')
+            ->setNumOfRows(12)
+            ->hideOnIndex()
+            ->setHelp('Affiché sur la page du point. Séparez les paragraphes par une ligne vide. Laissé vide, la page reprend le résumé.');
         yield $this->orderedChoice('games', 'Jeux', Game::class)
             ->setHelp('Le premier jeu donne sa couleur à l\'événement.');
         yield ArrayField::new('characters', 'Personnages')->setRequired(false)->hideOnIndex();

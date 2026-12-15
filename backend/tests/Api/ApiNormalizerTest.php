@@ -3,6 +3,7 @@
 namespace App\Tests\Api;
 
 use App\Api\ApiNormalizer;
+use App\Api\EventPosition;
 use App\Entity\Chronicle;
 use App\Entity\Era;
 use App\Entity\Event;
@@ -103,6 +104,33 @@ final class ApiNormalizerTest extends TestCase
             'sources' => ['wiki'],
             'note' => null,
         ], $this->normalizer->event($event));
+    }
+
+    public function testEventPageGathersEverythingAboutAnEvent(): void
+    {
+        $era = (new Era('contes', $this->chronicle))->setName('Les contes');
+        $x = (new Game('x'))->setName('Kingdom Hearts χ');
+        $wiki = (new Source('wiki'))->setLabel('Wiki')->setUrl('https://example.org');
+        $previous = (new Event('avant', $era))->setTitle('Avant');
+        $event = (new Event('livre', $era))->setTitle('Le livre')->setDetails('Long récit.')->setGames([$x])->setSources([$wiki]);
+
+        $page = $this->normalizer->eventPage($this->chronicle, new EventPosition($event, 2, 5, $previous, null));
+
+        self::assertSame('ere-x', $page['chronicle']['id']);
+        self::assertSame('contes', $page['era']['id']);
+        self::assertSame('Long récit.', $page['event']['details']);
+        self::assertSame([2, 5], [$page['number'], $page['total']]);
+        self::assertSame('Kingdom Hearts χ', $page['games'][0]['name']);
+        self::assertSame('https://example.org', $page['sources'][0]['url']);
+        self::assertSame(['id' => 'avant', 'title' => 'Avant'], $page['previous']);
+        self::assertNull($page['next']);
+    }
+
+    public function testEventListDoesNotCarryTheDetails(): void
+    {
+        $event = (new Event('livre', new Era('contes', $this->chronicle)))->setDetails('Long récit.');
+
+        self::assertArrayNotHasKey('details', $this->normalizer->event($event));
     }
 
     public function testSource(): void

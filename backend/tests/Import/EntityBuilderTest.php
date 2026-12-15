@@ -55,6 +55,7 @@ final class EntityBuilderTest extends TestCase
         self::assertSame(10, $event->getSortOrder());
         self::assertSame(['Ira'], $event->getCharacters());
         self::assertSame('Une note.', $event->getNote());
+        self::assertSame('Récit détaillé.', $event->getDetails());
     }
 
     public function testOptionalEventFieldsHaveDefaults(): void
@@ -63,6 +64,7 @@ final class EntityBuilderTest extends TestCase
 
         self::assertSame([], $event->getCharacters());
         self::assertNull($event->getNote());
+        self::assertNull($event->getDetails());
         self::assertSame([], $event->getSources());
     }
 
@@ -145,7 +147,7 @@ final class EntityBuilderTest extends TestCase
                 ['id' => 'contes', 'chronicle' => 'ere-x', 'name' => "L'Âge des contes", 'summary' => 'Époque.'],
             ],
             'events' => [
-                ['id' => 'livre', 'order' => 10, 'era' => 'contes', 'title' => 'Le livre', 'summary' => 'Résumé.', 'games' => ['uc', 'x'], 'characters' => ['Ira'], 'sources' => ['article'], 'note' => 'Une note.'],
+                ['id' => 'livre', 'order' => 10, 'era' => 'contes', 'title' => 'Le livre', 'summary' => 'Résumé.', 'games' => ['uc', 'x'], 'characters' => ['Ira'], 'sources' => ['article'], 'note' => 'Une note.', 'details' => 'Récit détaillé.'],
                 ['id' => 'unions', 'order' => 20, 'era' => 'contes', 'title' => 'Les Unions', 'summary' => 'Résumé.', 'games' => ['x'], 'sources' => []],
             ],
             'sources' => [

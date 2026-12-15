@@ -1,4 +1,4 @@
-import type { ChronicleData, ChronicleEvent, Game, HomeData } from '../types'
+import type { ChronicleData, ChronicleEvent, EventPageData, Game, HomeData } from '../types'
 
 export const games: Game[] = [
   { id: 'x', name: 'Kingdom Hearts χ', short: 'χ', platform: 'Navigateur', years: '2013', color: '#c98a00', summary: '', sources: [] },
@@ -79,4 +79,19 @@ export const homeData: HomeData = {
 
 export function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+}
+
+export const eventPageData: EventPageData = {
+  chronicle: chronicleData.chronicle,
+  era: chronicleData.eras[0],
+  event: {
+    ...events[1],
+    details: 'Premier paragraphe du récit.\n\nSecond paragraphe du récit.',
+  },
+  number: 2,
+  total: 3,
+  games: [games[0]],
+  sources: [],
+  previous: { id: 'livre', title: 'Le livre des prophéties' },
+  next: { id: 'guerre', title: 'La guerre éclate' },
 }

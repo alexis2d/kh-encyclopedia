@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { fetchHome } from '../api'
 import { chronicleBackgrounds, homeBackground } from '../chronicleArt'
+import GameList from '../components/GameList'
 import KhText from '../components/KhText'
 import Panel from '../components/Panel'
 import SiteFooter from '../components/SiteFooter'
@@ -72,19 +73,7 @@ export default function HomePage() {
           )}
           {data && (
             <Panel variant="box" title="Les jeux">
-              <ul className="game-list">
-                {data.games.map((g) => (
-                  <li key={g.id} style={{ '--c': g.color } as CSSProperties}>
-                    <i aria-hidden="true" />
-                    <span>
-                      {g.name}
-                      <small>
-                        {g.platform}, {g.years}
-                      </small>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <GameList games={data.games} />
             </Panel>
           )}
         </aside>

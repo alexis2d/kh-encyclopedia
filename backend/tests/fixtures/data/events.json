@@ -3,7 +3,7 @@
     { "id": "contes", "chronicle": "ere-x", "name": "L'Âge des contes", "summary": "Époque." }
   ],
   "events": [
-    { "id": "livre", "order": 10, "era": "contes", "title": "Le livre", "summary": "Résumé.", "games": ["uc", "x"], "characters": ["Ira"], "sources": ["article", "wiki"], "note": "Une note." },
+    { "id": "livre", "order": 10, "era": "contes", "title": "Le livre", "summary": "Résumé.", "games": ["uc", "x"], "characters": ["Ira"], "sources": ["article", "wiki"], "note": "Une note.", "details": "Premier paragraphe.\n\nSecond paragraphe." },
     { "id": "unions", "order": 20, "era": "contes", "title": "Les Unions", "summary": "Résumé.", "games": ["x"], "sources": [] }
   ]
 }

@@ -134,6 +134,7 @@ final class EntityBuilder
                 ->setSummary($this->string($row, 'summary', "événement $id"))
                 ->setCharacters(array_values(array_map(strval(...), $row['characters'] ?? [])))
                 ->setNote(isset($row['note']) ? (string) $row['note'] : null)
+                ->setDetails(isset($row['details']) ? (string) $row['details'] : null)
                 ->setGames(array_map(
                     fn (string $ref) => $games[$ref] ?? throw new InvalidDataException("Événement $id : jeu inconnu « $ref »."),
                     $this->list($row, 'games', "événement $id"),

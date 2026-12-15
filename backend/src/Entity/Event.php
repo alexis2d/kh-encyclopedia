@@ -48,6 +48,9 @@ class Event
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $note = null;
 
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $details = null;
+
     /** @var Collection<int, EventGame> */
     #[ORM\OneToMany(targetEntity: EventGame::class, mappedBy: 'event', cascade: ['persist', 'remove'], orphanRemoval: true)]
     #[ORM\OrderBy(['position' => 'ASC'])]
@@ -94,6 +97,9 @@ class Event
 
     public function getNote(): ?string { return $this->note; }
     public function setNote(?string $note): static { $this->note = $note; return $this; }
+
+    public function getDetails(): ?string { return $this->details; }
+    public function setDetails(?string $details): static { $this->details = $details; return $this; }
 
     /** @return list<Game> */
     #[Assert\Count(min: 1, minMessage: 'Choisissez au moins un jeu.')]
