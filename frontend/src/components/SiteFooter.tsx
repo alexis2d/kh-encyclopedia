@@ -47,6 +47,10 @@ export default function SiteFooter({ games, sources }: Props) {
             </a>{' '}
             par Satsuyako (SIL Open Font License).
           </p>
+          <p style={{ margin: '8px 0 0' }}>
+            Les illustrations présentes sur ce site sont la propriété de Square Enix. Tous
+            droits réservés.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { fetchChronicle } from '../api'
+import { chronicleBackgrounds } from '../chronicleArt'
 import ChronicleMap from '../components/ChronicleMap'
 import Filters from '../components/Filters'
 import SiteFooter from '../components/SiteFooter'
@@ -81,6 +82,7 @@ export default function ChroniclePage({ id }: { id: string }) {
     <>
       <SkyHeader
         back
+        background={chronicleBackgrounds[id]}
         title={data?.chronicle.title ?? 'Chronique'}
         lede={data?.chronicle.summary}
         stats={

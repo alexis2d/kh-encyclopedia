@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { fetchHome } from '../api'
+import { homeBackground } from '../chronicleArt'
 import SiteFooter from '../components/SiteFooter'
 import SkyHeader from '../components/SkyHeader'
 import KhText from '../components/KhText'
@@ -21,6 +22,8 @@ export default function HomePage() {
   return (
     <>
       <SkyHeader
+        background={homeBackground}
+        tiled
         title="Encyclopédie Kingdom Hearts"
         lede="L'histoire de Kingdom Hearts racontée partie par partie, dans l'ordre où elle se déroule et non dans l'ordre de sortie des jeux."
         stats={

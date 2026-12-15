@@ -43,6 +43,21 @@ a { color: inherit; }
 header.band { background: linear-gradient(180deg, var(--band) 0%, var(--band2) 70%, #3a4f7c 100%); color: #fff; position: relative; overflow: hidden; padding-bottom: 28px; }
 /* Sans carte, on laisse la place à la silhouette de la ville sous le texte. */
 header.band.bare { padding-bottom: 130px; }
+/* Illustration de fond (par chronique) sous un voile bleu nuit : le texte blanc et la carte restent lisibles. */
+header.band.has-art {
+  background:
+    linear-gradient(180deg, rgb(13 27 54 / 0.82) 0%, rgb(19 41 75 / 0.6) 45%, rgb(13 17 28 / 0.88) 100%),
+    var(--art) center 30% / cover no-repeat,
+    var(--band);
+}
+header.band.has-art.bare { padding-bottom: 56px; }
+/* Motif répété en largeur seulement : en hauteur, le raccord de l'image se voit. */
+header.band.has-art.tiled {
+  background:
+    linear-gradient(180deg, rgb(19 41 75 / 0.5) 0%, rgb(13 27 54 / 0.72) 100%),
+    var(--art) left top / auto repeat-x,
+    #000;
+}
 header .sky { position: absolute; inset: auto 0 0 0; height: 120px; pointer-events: none; opacity: 0.9; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; position: relative; }
 h1 { font-size: clamp(38px, 6vw, 60px); text-wrap: balance; }
