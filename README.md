@@ -1,66 +1,28 @@
 # Encyclopédie Kingdom Hearts
 
-L'histoire de Kingdom Hearts racontée partie par partie (« chroniques »), dans l'ordre où elle se déroule. Seule la chronique de l'ère χ (χ, Unchained χ, Union χ, Dark Road) est rédigée pour l'instant ; les autres apparaissent sur l'accueil comme « à venir ».
+Un site de fan qui raconte l'histoire de Kingdom Hearts dans l'ordre où elle se déroule, et non dans l'ordre de sortie des jeux.
 
-- `backend/` : API Symfony 7.4 (Doctrine ORM, PostgreSQL 16).
-- `frontend/` : React 19 + TypeScript (Vite, React Router).
-- `compose.yaml` : environnement de développement Docker.
+## Les chroniques
 
-## Lancer en local
+L'histoire est découpée en grandes parties, les « chroniques ». Chacune rassemble les événements d'une période, du plus ancien au plus récent, en indiquant pour chacun le jeu où il se produit.
 
-```
-docker compose up
-```
+- **L'ère χ** : disponible. Les événements de Kingdom Hearts χ, Unchained χ, Union χ et Dark Road, des siècles avant la saga principale.
+- **La saga de Xehanort** : en préparation. De Birth by Sleep à Kingdom Hearts III.
+- **L'arc Lost Master** : en préparation. Depuis Melody of Memory.
 
-| Service  | URL                                   |
-| -------- | ------------------------------------- |
-| Front    | http://localhost:5173                 |
-| API      | http://localhost:8000/api/chronicles  |
-| Postgres | `localhost:5433` (app / app, base kh) |
+## Ce que l'on trouve sur le site
 
-Au premier démarrage, le conteneur `backend` génère son `APP_SECRET` (dans `backend/.env.dev.local`, non versionné), installe les dépendances, joue les migrations puis importe `backend/data/*.json` si la base est vide. Le front proxifie `/api` vers le backend : pas de CORS à gérer.
+- Une page d'accueil qui présente toutes les chroniques.
+- Pour chaque chronique, une frise qui situe les événements jeu par jeu, puis le récit découpé en époques.
+- Un sommaire pour passer d'une époque à l'autre, une recherche dans les événements, et un filtre pour n'afficher que les jeux qui vous intéressent.
+- Pour chaque événement : un résumé, les personnages concernés et les sources consultées.
 
-Commandes utiles :
+## Sources
 
-```
-docker compose exec backend php bin/console app:import-data            # réimporte les JSON (écrase la base)
-docker compose exec backend php bin/console doctrine:migrations:diff   # génère une migration après une modification d'entité
-docker compose down -v                                                 # tout arrêter et vider la base
-```
+Les résumés s'appuient sur les jeux eux-mêmes et sur des sources publiques, citées au bas de chaque chronique : Wikipedia, KHWiki, Game Rant.
 
-## Pages
+## Crédits
 
-| URL                     | Page                                                                    |
-| ----------------------- | ----------------------------------------------------------------------- |
-| `/`                     | Accueil : toutes les chroniques sur une frise, dans l'ordre de l'histoire. |
-| `/chroniques/:id`       | Une chronique publiée : carte par jeu, filtres, événements par époque. |
-| `/chroniques/:id#event` | Idem, avec l'événement mis en évidence.                                 |
-
-## API
-
-Lecture seule, en JSON.
-
-| Route                       | Contenu                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `GET /api/chronicles`       | Toutes les chroniques (avec nombre d'époques, d'événements et jeux concernés) et les jeux. |
-| `GET /api/chronicles/{id}`  | Une chronique publiée avec ses jeux, époques, événements et sources. 404 sinon.            |
-| `GET /api/games`            | Tous les jeux, dans l'ordre d'affichage.                                                   |
-| `GET /api/eras`             | Toutes les époques, dans l'ordre chronologique.                                            |
-| `GET /api/events`           | Tous les événements, triés par époque puis par `order`.                                    |
-| `GET /api/sources`          | Toutes les sources citées (`id`, `label`, `url`).                                          |
-
-## Modèle de données
-
-Tables : `chronicle`, `era`, `event`, `event_game`, `game`, `source`, `event_source`.
-
-- Une `chronicle` regroupe des époques (`era.chronicle_id`). Tant que `published` est faux, elle est listée sur l'accueil sans page.
-- `event.sort_order` (exposé en `order`) : entier espacé de 10 pour insérer facilement.
-- `event_game` et `event_source` portent une `position` : l'ordre des jeux d'un événement compte (le premier donne sa couleur au point de la chronique).
-- `event.characters` est une liste JSON de noms ; `game.sources` une liste JSON de liens.
-
-Les fichiers `backend/data/*.json` restent la source d'import (`chronicles.json`, `games.json`, `events.json`, `sources.json` ; chaque époque d'`events.json` indique sa `chronicle`). L'interface d'administration écrira directement en base.
-
-## Polices
-
-- **Titres** : [Kingdom Hearts](https://www.dafont.com/kingdom-hearts.font), par Eliot Truelove (donationware), dans `frontend/src/assets/fonts/`. Elle n'a ni accents, ni χ, ni la plupart des signes de ponctuation : le composant `KhText` affiche les titres sans accents (é → e) et χ devient X ; le texte d'origine reste accessible aux lecteurs d'écran. La ponctuation absente est prise dans Georgia. Les titres d'événements, qui sont des phrases, n'utilisent pas cette police.
-- **Tout le reste** (texte courant, titres d'événements, filtres, compteurs) : [Yomogi](https://fonts.google.com/specimen/Yomogi), par Satsuyako (Google Fonts, SIL Open Font License), proche de la police des sous-titres de films japonais, avec les accents en plus. Elle n'a qu'une graisse : le gras synthétique est désactivé.
+- Police des titres : [Kingdom Hearts](https://www.dafont.com/kingdom-hearts.font), par Eliot Truelove.
+- Police du texte : [Yomogi](https://fonts.google.com/specimen/Yomogi), par Satsuyako.
+- Kingdom Hearts et les illustrations présentes sur ce site sont la propriété de Square Enix. Tous droits réservés. Ce site est un projet de fan, sans lien avec Square Enix ni Disney.
