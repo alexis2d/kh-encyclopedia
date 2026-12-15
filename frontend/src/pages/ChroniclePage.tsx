@@ -3,11 +3,13 @@ import { useLocation, useNavigate } from 'react-router'
 import { fetchChronicle } from '../api'
 import { chronicleBackgrounds } from '../chronicleArt'
 import ChronicleMap from '../components/ChronicleMap'
-import Filters from '../components/Filters'
+import { GameFilter, SearchBar } from '../components/Filters'
+import Panel from '../components/Panel'
 import SiteFooter from '../components/SiteFooter'
 import SkyHeader from '../components/SkyHeader'
 import Timeline from '../components/Timeline'
 import type { ChronicleEvent } from '../types'
+import { scrollToId } from '../scroll'
 import { useApi } from '../useApi'
 import NotFoundPage from './NotFoundPage'
 
@@ -81,39 +83,57 @@ export default function ChroniclePage({ id }: { id: string }) {
   return (
     <>
       <SkyHeader
-        back
         background={chronicleBackgrounds[id]}
         title={data?.chronicle.title ?? 'Chronique'}
         lede={data?.chronicle.summary}
-        stats={
-          data
-            ? [
-                { value: data.events.length, label: 'événements' },
-                { value: data.games.length, label: 'jeux' },
-                { value: data.eras.length, label: 'époques' },
-              ]
-            : undefined
-        }
       >
         {data && <ChronicleMap games={data.games} eras={data.eras} events={data.events} onSelect={select} />}
       </SkyHeader>
 
-      <Filters
-        games={data?.games ?? []}
-        active={active}
-        onToggle={toggleGame}
-        query={query}
-        onQuery={setQuery}
-        shown={shown.length}
-        total={data?.events.length ?? 0}
-      />
+      <main className="wrap layout chronicle-layout">
+        <aside className="side-col">
+          <div className="side-sticky">
+            {data && (
+              <Panel variant="box" title="Sommaire">
+                <ol className="toc">
+                  {data.eras.map((era) => {
+                    const total = data.events.filter((ev) => ev.era === era.id).length
+                    const visible = shown.filter((ev) => ev.era === era.id).length
+                    return (
+                      <li key={era.id} className={visible ? undefined : 'off'}>
+                        <a href={`#${era.id}`} onClick={(e) => scrollToId(e, era.id)}>
+                          {era.name}
+                        </a>
+                        <span>{visible === total ? total : `${visible}/${total}`}</span>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </Panel>
+            )}
+            {data && (
+              <Panel variant="box" title="Jeux">
+                <GameFilter games={data.games} active={active} onToggle={toggleGame} />
+                {active.size > 0 && (
+                  <button type="button" className="linkish" onClick={() => setActive(new Set())}>
+                    Afficher tous les jeux
+                  </button>
+                )}
+              </Panel>
+            )}
+          </div>
+        </aside>
 
-      <main className="band" style={{ paddingTop: 0 }}>
-        <div className="wrap">
+        <div className="main-col">
+          <SearchBar query={query} onQuery={setQuery} shown={shown.length} total={data?.events.length ?? 0} />
           {state.status === 'error' ? (
-            <p className="empty">Impossible de charger les données ({state.message}).</p>
+            <Panel>
+              <p className="empty">Impossible de charger les données ({state.message}).</p>
+            </Panel>
           ) : !data ? (
-            <p className="empty">Chargement de la chronique…</p>
+            <Panel>
+              <p className="empty">Chargement de la chronique…</p>
+            </Panel>
           ) : (
             <Timeline data={data} shown={shown} highlighted={target?.id} />
           )}

@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import type { ChronicleData, ChronicleEvent, Game, Source } from '../types'
-import KhText from './KhText'
+import Panel from './Panel'
 
 interface Props {
   data: ChronicleData
@@ -10,7 +10,7 @@ interface Props {
 
 const UNKNOWN_GAME = { short: '?', color: '#888' }
 
-/** La chronique, groupée par époque, avec le titre de l'époque collant à gauche. */
+/** La chronique : un panneau par époque, les événements en registre numéroté. */
 export default function Timeline({ data, shown, highlighted }: Props) {
   const games = useMemo(() => new Map(data.games.map((g) => [g.id, g])), [data.games])
   const sources = useMemo(() => new Map(data.sources.map((s) => [s.id, s])), [data.sources])
@@ -21,14 +21,16 @@ export default function Timeline({ data, shown, highlighted }: Props) {
     .map((era) => ({ era, list: shown.filter((ev) => ev.era === era.id) }))
     .filter((s) => s.list.length)
 
-  if (!sections.length) return <p className="empty">Aucun événement ne correspond à ces filtres.</p>
+  if (!sections.length)
+    return (
+      <Panel>
+        <p className="empty">Aucun événement ne correspond à ces filtres.</p>
+      </Panel>
+    )
 
   return sections.map(({ era, list }) => (
-    <section className="era" id={era.id} key={era.id}>
-      <div className="era-h">
-        <h2><KhText>{era.name}</KhText></h2>
-        <p>{era.summary}</p>
-      </div>
+    <Panel key={era.id} id={era.id} title={era.name} className="era">
+      <p className="era-intro">{era.summary}</p>
       <ol className="list">
         {list.map((ev) => (
           <EventItem
@@ -41,7 +43,7 @@ export default function Timeline({ data, shown, highlighted }: Props) {
           />
         ))}
       </ol>
-    </section>
+    </Panel>
   ))
 }
 
@@ -63,7 +65,7 @@ function EventItem({ ev, n, games, sources, highlighted }: ItemProps) {
       style={{ '--c1': gameOf(ev.games[0] ?? '').color } as CSSProperties}
     >
       <h3>
-        <span className="n">{n}.</span>
+        <span className="n">{n}</span>
         {ev.title}
       </h3>
       <div className="tags">
@@ -76,21 +78,29 @@ function EventItem({ ev, n, games, sources, highlighted }: ItemProps) {
       <p>{ev.summary}</p>
       {ev.note && <p className="note">{ev.note}</p>}
       <div className="meta">
-        {ev.characters.length > 0 && `Personnages : ${ev.characters.join(', ')}. `}
-        Sources :{' '}
-        {ev.sources.map((id, i) => {
-          const s = sources.get(id)
-          return (
-            <span key={id}>
-              {i > 0 && ', '}
-              {s ? (
-                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
-              ) : (
-                id
-              )}
-            </span>
-          )
-        })}
+        {ev.characters.length > 0 && (
+          <p>
+            <span className="meta-k">Personnages</span> {ev.characters.join(', ')}
+          </p>
+        )}
+        <p>
+          <span className="meta-k">Sources</span>{' '}
+          {ev.sources.map((id, i) => {
+            const s = sources.get(id)
+            return (
+              <span key={id}>
+                {i > 0 && ', '}
+                {s ? (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                ) : (
+                  id
+                )}
+              </span>
+            )
+          })}
+        </p>
       </div>
     </li>
   )

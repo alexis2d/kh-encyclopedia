@@ -1,10 +1,11 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { fetchHome } from '../api'
-import { homeBackground } from '../chronicleArt'
+import { chronicleBackgrounds, homeBackground } from '../chronicleArt'
+import KhText from '../components/KhText'
+import Panel from '../components/Panel'
 import SiteFooter from '../components/SiteFooter'
 import SkyHeader from '../components/SkyHeader'
-import KhText from '../components/KhText'
 import type { ChronicleSummary, Game } from '../types'
 import { useApi } from '../useApi'
 
@@ -24,36 +25,70 @@ export default function HomePage() {
       <SkyHeader
         background={homeBackground}
         tiled
+        centered
         title="Encyclopédie Kingdom Hearts"
-        lede="L'histoire de Kingdom Hearts racontée partie par partie, dans l'ordre où elle se déroule et non dans l'ordre de sortie des jeux."
-        stats={
-          data
-            ? [
-                { value: published.reduce((n, c) => n + c.stats.events, 0), label: 'événements' },
-                { value: data.games.length, label: 'jeux' },
-                { value: published.length, label: published.length > 1 ? 'chroniques' : 'chronique' },
-              ]
-            : undefined
-        }
+        lede="L'histoire racontée dans l'ordre où elle se déroule, pas dans l'ordre de sortie des jeux."
       />
 
-      <main className="band">
-        <div className="wrap">
-          <h2 className="section-title"><KhText>L'histoire, dans l'ordre</KhText></h2>
-          {state.status === 'loading' && <p className="empty">Chargement…</p>}
-          {(state.status === 'error' || state.status === 'not-found') && (
-            <p className="empty">
-              Impossible de charger les chroniques{state.status === 'error' ? ` (${state.message})` : ''}.
+      <main className="wrap layout">
+        <div className="main-col">
+          <Panel title="Les chroniques" id="chroniques">
+            {state.status === 'loading' && <p className="empty">Chargement…</p>}
+            {(state.status === 'error' || state.status === 'not-found') && (
+              <p className="empty">
+                Impossible de charger les chroniques{state.status === 'error' ? ` (${state.message})` : ''}.
+              </p>
+            )}
+            {data && (
+              <ol className="articles">
+                {data.chronicles.map((c, i) => (
+                  <ChronicleArticle key={c.id} chronicle={c} n={i + 1} games={data.games} />
+                ))}
+              </ol>
+            )}
+          </Panel>
+        </div>
+
+        <aside className="side-col">
+          <Panel variant="box" title="Bienvenue">
+            <p>
+              Ici, l'histoire de Kingdom Hearts est découpée en chroniques. Chacune suit les événements dans l'ordre où
+              ils se produisent, avec le jeu où on les vit.
             </p>
+            <p>Commencez par l'ère χ : des siècles avant Sora, quand les porteurs de Keyblade se disputaient la Lux.</p>
+          </Panel>
+          {data && (
+            <Panel variant="box" title="Registre">
+              <dl className="facts">
+                <dt>Chroniques rédigées</dt>
+                <dd>
+                  {published.length} / {data.chronicles.length}
+                </dd>
+                <dt>Événements</dt>
+                <dd>{published.reduce((n, c) => n + c.stats.events, 0)}</dd>
+                <dt>Jeux couverts</dt>
+                <dd>{data.games.length}</dd>
+              </dl>
+            </Panel>
           )}
           {data && (
-            <ol className="sagas">
-              {data.chronicles.map((c, i) => (
-                <ChronicleCard key={c.id} chronicle={c} n={i + 1} games={data.games} />
-              ))}
-            </ol>
+            <Panel variant="box" title="Les jeux">
+              <ul className="game-list">
+                {data.games.map((g) => (
+                  <li key={g.id} style={{ '--c': g.color } as CSSProperties}>
+                    <i aria-hidden="true" />
+                    <span>
+                      {g.name}
+                      <small>
+                        {g.platform}, {g.years}
+                      </small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
           )}
-        </div>
+        </aside>
       </main>
 
       <SiteFooter />
@@ -61,50 +96,55 @@ export default function HomePage() {
   )
 }
 
-function ChronicleCard({ chronicle: c, n, games }: { chronicle: ChronicleSummary; n: number; games: Game[] }) {
+function ChronicleArticle({ chronicle: c, n, games }: { chronicle: ChronicleSummary; n: number; games: Game[] }) {
+  const art = chronicleBackgrounds[c.id]
   const body = (
     <>
-      <span className="saga-n" aria-hidden="true">{n}</span>
-      <p className="saga-period">{c.period}</p>
-      <h3><KhText>{c.name}</KhText></h3>
-      <p className="saga-summary">{c.summary}</p>
-      {c.games.length > 0 && (
-        <div className="tags">
-          {c.games.map((id) => {
-            const g = games.find((x) => x.id === id)
-            return (
-              <span key={id} className="tag" style={{ '--c': g?.color ?? '#888' } as CSSProperties}>
-                {g?.short ?? id}
-              </span>
-            )
-          })}
-        </div>
-      )}
-      <p className="saga-foot">
+      <div
+        className={art ? 'thumb' : 'thumb sealed'}
+        style={art ? ({ '--art': `url("${art}")` } as CSSProperties) : undefined}
+        aria-hidden="true"
+      >
+        <span className="thumb-n">{n}</span>
+        {!c.published && <span className="seal">Scellée</span>}
+      </div>
+      <div className="article-body">
+        <p className="kicker">{c.period}</p>
+        <h3>
+          <KhText>{c.name}</KhText>
+        </h3>
+        <p>{c.summary}</p>
         {c.published ? (
-          <>
-            <span>
-              {c.stats.eras} époques · {c.stats.events} événements
+          <p className="article-foot">
+            <span className="tags">
+              {c.games.map((id) => {
+                const g = games.find((x) => x.id === id)
+                return (
+                  <span key={id} className="tag" style={{ '--c': g?.color ?? '#888' } as CSSProperties}>
+                    {g?.short ?? id}
+                  </span>
+                )
+              })}
             </span>
-            <span className="saga-cta">Lire la chronique →</span>
-          </>
+            <span className="read-more">
+              {c.stats.events} événements · Lire la chronique
+            </span>
+          </p>
         ) : (
-          <span className="badge">À venir</span>
+          <p className="article-foot muted">Chronique en préparation.</p>
         )}
-      </p>
+      </div>
     </>
   )
 
   return (
-    <li className={c.published ? 'saga' : 'saga soon'}>
+    <li className={c.published ? 'article' : 'article soon'}>
       {c.published ? (
-        <Link to={`/chroniques/${c.id}`} className="saga-card">
+        <Link to={`/chroniques/${c.id}`} className="article-link">
           {body}
         </Link>
       ) : (
-        <div className="saga-card" aria-disabled="true">
-          {body}
-        </div>
+        <div className="article-link">{body}</div>
       )}
     </li>
   )

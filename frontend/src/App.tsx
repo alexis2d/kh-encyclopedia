@@ -1,4 +1,5 @@
 import { Route, Routes, useParams } from 'react-router'
+import SiteNav from './components/SiteNav'
 import ChroniclePage from './pages/ChroniclePage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -11,10 +12,13 @@ function ChronicleRoute() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/chroniques/:id" element={<ChronicleRoute />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <>
+      <SiteNav />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/chroniques/:id" element={<ChronicleRoute />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   )
 }
