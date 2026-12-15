@@ -1,0 +1,4 @@
+[
+  { "id": "ere-x", "name": "L'ère χ", "title": "Chronique de l'ère χ", "period": "Il y a longtemps", "summary": "Résumé.", "published": true },
+  { "id": "saga", "name": "La saga", "title": "Chronique de la saga", "period": "Plus tard", "summary": "Résumé." }
+]

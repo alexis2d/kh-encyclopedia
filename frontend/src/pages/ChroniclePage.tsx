@@ -8,18 +8,12 @@ import Panel from '../components/Panel'
 import SiteFooter from '../components/SiteFooter'
 import SkyHeader from '../components/SkyHeader'
 import Timeline from '../components/Timeline'
-import type { ChronicleEvent } from '../types'
+import { matchesEvent, normalizeQuery } from '../eventFilter'
 import { scrollToId } from '../scroll'
 import { useApi } from '../useApi'
 import NotFoundPage from './NotFoundPage'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-function matches(ev: ChronicleEvent, active: Set<string>, q: string): boolean {
-  if (active.size && !ev.games.some((g) => active.has(g))) return false
-  if (!q) return true
-  return [ev.title, ev.summary, ev.note ?? '', ...ev.characters].join(' ').toLowerCase().includes(q)
-}
 
 /** Une chronique : carte par jeu, filtres et événements groupés par époque. */
 export default function ChroniclePage({ id }: { id: string }) {
@@ -72,9 +66,9 @@ export default function ChroniclePage({ id }: { id: string }) {
       return next
     })
 
-  const q = query.trim().toLowerCase()
+  const q = normalizeQuery(query)
   const shown = useMemo(
-    () => (data ? data.events.filter((ev) => matches(ev, active, q)) : []),
+    () => (data ? data.events.filter((ev) => matchesEvent(ev, active, q)) : []),
     [data, active, q],
   )
 

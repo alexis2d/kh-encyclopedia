@@ -1,0 +1,4 @@
+[
+  { "id": "x", "name": "Kingdom Hearts χ", "short": "χ", "platform": "Navigateur", "years": "2013", "color": "#c98a00", "summary": "Jeu.", "sources": [{ "label": "Wiki", "url": "https://example.org/x" }] },
+  { "id": "uc", "name": "Unchained χ", "short": "Uχ", "platform": "Mobile", "years": "2016", "color": "#336699", "summary": "Jeu." }
+]

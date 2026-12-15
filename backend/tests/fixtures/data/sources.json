@@ -1,0 +1,4 @@
+{
+  "wiki": { "label": "Wiki", "url": "https://example.org/wiki" },
+  "article": { "label": "Article", "url": "https://example.org/article" }
+}
